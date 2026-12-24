@@ -41,7 +41,6 @@
     }
     .brand-wrap { min-width: 0; }
     .brand-title { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .role-select {
       background: #090c1d; color: var(--text); border: 1px solid rgba(16,185,129,0.55);
       border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700;
@@ -65,6 +64,12 @@
     .kpi.green { border-color: rgba(16,185,129,0.35); }
     .kpi.purple { border-color: rgba(99,91,255,0.45); }
     .kpi.amber { border-color: rgba(245,158,11,0.35); }
+    .kpi.red { border-color: rgba(239,68,68,0.4); }
+    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .kpi-icon {
+      width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center;
+      background: rgba(124,108,248,0.16); color: #c7d2fe; flex-shrink: 0;
+    }
     .kpi .lbl { font-size: 11.5px; color: var(--muted); }
     .kpi .val { font-size: 20px; font-weight: 800; margin-top: 4px; }
     .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
@@ -111,14 +116,16 @@
     }
     .drawer-backdrop.open, .modal-backdrop.open { display: flex; }
     .drawer {
-      width: 285px; max-width: 85vw; height: 100%; background: #0c0f22;
-      border-right: 1px solid var(--border); padding: 16px 12px; overflow-y: auto;
+      width: 280px; max-width: 85vw; height: 100%; background: #0c0f22;
+      border-right: 1px solid var(--border); padding: 14px 10px; overflow-y: auto;
     }
     .nav-btn {
       width: 100%; text-align: left; background: transparent; color: var(--text);
-      border: none; border-radius: 12px; padding: 11px 12px; font-size: 14px;
-      font-weight: 600; cursor: pointer; margin-bottom: 4px;
+      border: none; border-radius: 11px; padding: 9px 11px; font-size: 13.5px;
+      font-weight: 600; cursor: pointer; margin-bottom: 2px;
+      display: flex; align-items: center; gap: 10px;
     }
+    .nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.9; }
     .nav-btn.active { background: var(--primary); color: #fff; }
     .modal-backdrop.open { align-items: center; justify-content: center; padding: 14px; }
     .modal {
@@ -138,6 +145,19 @@
       border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; font-size: 12px; cursor: pointer;
     }
     .check-pill input { width: auto; margin: 0; }
+    .pay-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(10, 13, 31, 0.85); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 12px; margin-top: 8px;
+    }
+    .pay-check { width: 20px; height: 20px; accent-color: #10b981; cursor: pointer; flex-shrink: 0; }
+    .pay-done { text-decoration: line-through; opacity: 0.55; }
+    .prog-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; border-radius: 999px; }
+    .debt-box {
+      background: linear-gradient(180deg, rgba(64, 17, 34, 0.55), rgba(18, 15, 36, 0.92));
+      border: 1px solid rgba(239, 68, 68, 0.42); border-radius: 18px; padding: 14px; margin-bottom: 12px;
+    }
     .toast {
       position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
       background: #1b2246; color: #fff; border: 1px solid var(--border);
@@ -171,8 +191,7 @@
       <div class="row" style="gap:8px;min-width:0;">
         <button class="icon-btn" id="openDrawerBtn" type="button">☰</button>
         <div class="brand-wrap">
-          <div class="brand-title" id="pageTitle">Rezervasyonlar</div>
-          <div class="brand-sub" id="pageSub">Müşteri & Acente Kayıtları</div>
+          <div class="brand-title" id="pageTitle">Ana Sayfa</div>
         </div>
       </div>
       <div class="row" style="gap:6px;">
@@ -204,7 +223,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "ucuz_gezelim_saas_v3";
+    const STORAGE_KEY = "ucuz_gezelim_saas_v4";
     const memoryStore = {};
     const TOUR_TYPES = [
       "Transfer",
@@ -228,6 +247,21 @@
       ["Ahmed", "Rehber", "Mısır"], ["Park Regency", "Otel", "Şarm"], ["Ahmed Transfer", "Transfer", "Kahire"],
       ["Sea Beach", "Otel", "Şarm"], ["Triumph Hotel", "Otel", "Kahire"], ["Nil Tekne", "Tekne", "Kahire"]
     ];
+
+    const NAV_ICONS = {
+      "Ana Sayfa": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>`,
+      "Rezervasyonlar": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+      "Uçuş Grupları": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+      "Acentalar": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h6M9 13h6"/></svg>`,
+      "Operasyon": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+      "Konaklama": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v13M21 7v13M3 14h18M7 14v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>`,
+      "Toptancılar": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>`,
+      "Muhasebe": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>`,
+      "Aylık Masraflar": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+      "Satış ve Komisyon": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>`,
+      "Ödeme Takvimi": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+      "Kullanıcılar": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+    };
 
     function safeGet(key) {
       try { return localStorage.getItem(key); } catch (_) { return memoryStore[key] || null; }
@@ -262,7 +296,18 @@
       return {
         sessionUser: null,
         role: "Ana Yönetici",
-        route: "Rezervasyonlar",
+        route: "Ana Sayfa",
+        activeGuestsInEgypt: 0,
+        todayPayments: [
+          { id: "tp1", title: "Ahmed Transfer", note: "Kahire transfer ödemesi", amount: 850, done: false },
+          { id: "tp2", title: "Park Regency", note: "Otel bakiye ödemesi", amount: 1200, done: true },
+          { id: "tp3", title: "Safari Tedarikçisi", note: "Günlük safari maliyeti", amount: 320, done: false }
+        ],
+        debtBreakdown: {
+          hotels: 5400,
+          transfers: 2150,
+          tours: 1300
+        },
         users: [
           { id: "u1", name: "Baha Özdür", username: "admin", password: "1234", role: "Yönetici", status: "Aktif", lastLogin: "2026-12-24 16:13" },
           { id: "u2", name: "Enes Demir", username: "enes", password: "1234", role: "Rezervasyon", status: "Aktif", lastLogin: "Henüz girmedi" }
@@ -291,10 +336,10 @@
           }
         ],
         reservations: [
-          { id: "GZT-1042", guest: "Elif Kaya", phone: "+90 532 111 22 33", agency: "Direkt Satış", seller: "Enes", hotel: "Triumph Luxury Hotel", city: "Kahire", room: "412", pax: 2, date: "2026-12-24", total: 1475, paid: 1000, packageName: "Kahire & Piramit 3 Günlük Paket", plan: { 1: ["Transfer", "Kahire Turu"] } },
-          { id: "GZT-1043", guest: "Mert Yıldız", phone: "+90 555 444 18 20", agency: "Mavi Rota", seller: "Enes", hotel: "Park Regency Sharm El Sheikh", city: "Şarm El Şeyh", room: "208", pax: 4, date: "2026-12-24", total: 2100, paid: 2100, packageName: "Şarm 4 Gece Macera Paketi", plan: { 1: ["Safari"] } },
-          { id: "GZT-1044", guest: "Seda Akın", phone: "+90 530 790 45 65", agency: "Güneş Turizm", seller: "Baha", hotel: "Pyramisa Beach Resort", city: "Kahire", room: "305", pax: 2, date: "2026-12-25", total: 1800, paid: 800, packageName: "Kahire Klasik", plan: { 1: ["Tekne (Dalışsız)"] } },
-          { id: "GZT-1045", guest: "Burak Şen", phone: "+90 536 322 77 10", agency: "Mavi Rota", seller: "Enes", hotel: "Sea Beach Aqua Park", city: "Şarm El Şeyh", room: "118", pax: 3, date: "2026-12-26", total: 1850, paid: 600, packageName: "Şarm Tekne & Safari", plan: { 1: ["Tekne (Dalışlı)"] } }
+          { id: "GZT-1042", guest: "Elif Kaya", phone: "+90 532 111 22 33", agency: "Direkt Satış", seller: "Enes", hotel: "Triumph Luxury Hotel", city: "Kahire", room: "412", pax: 2, date: "2026-12-24", total: 1475, paid: 1000, status: "Onaylandı", packageName: "Kahire & Piramit 3 Günlük Paket", plan: { 1: ["Transfer", "Kahire Turu"] } },
+          { id: "GZT-1043", guest: "Mert Yıldız", phone: "+90 555 444 18 20", agency: "Mavi Rota", seller: "Enes", hotel: "Park Regency Sharm El Sheikh", city: "Şarm El Şeyh", room: "208", pax: 4, date: "2026-12-24", total: 2100, paid: 2100, status: "Beklemede", packageName: "Şarm 4 Gece Macera Paketi", plan: { 1: ["Safari"] } },
+          { id: "GZT-1044", guest: "Seda Akın", phone: "+90 530 790 45 65", agency: "Güneş Turizm", seller: "Baha", hotel: "Pyramisa Beach Resort", city: "Kahire", room: "305", pax: 2, date: "2026-12-25", total: 1800, paid: 800, status: "Onaylandı", packageName: "Kahire Klasik", plan: { 1: ["Tekne (Dalışsız)"] } },
+          { id: "GZT-1045", guest: "Burak Şen", phone: "+90 536 322 77 10", agency: "Mavi Rota", seller: "Enes", hotel: "Sea Beach Aqua Park", city: "Şarm El Şeyh", room: "118", pax: 3, date: "2026-12-26", total: 1850, paid: 600, status: "Beklemede", packageName: "Şarm Tekne & Safari", plan: { 1: ["Tekne (Dalışlı)"] } }
         ],
         operations: [
           { id: "op1", date: "2026-12-24", type: "Transfer", guest: "Elif Kaya", hotel: "Triumph Luxury Hotel", phone: "+90 532 111 22 33", room: "412", pax: 2, agency: "Direkt Satış", detail: "Minibüs 2 • Ahmed" },
@@ -326,12 +371,17 @@
           { id: "ps2", title: "Seda Akın", kind: "Tahsilat", date: "2026-12-25", amount: 1000, status: "Bekliyor" }
         ],
         flights: [
-          { id: "f1", title: "ÖZDÜR TURİZM 31 OCAK", code: "FLT-101 · TK", date: "2027-01-31 08:30", booked: 6, capacity: 45, total: 18000, paid: 6000 }
+          { id: "f1", title: "ÖZDÜR TURİZM 31 OCAK", code: "FLT-101 · TK (Turkish Airlines)", date: "31.01.2027 08:30", booked: 6, capacity: 45, total: 18000, paid: 7500, reservations: ["GZT-1042", "GZT-1043"] },
+          { id: "f2", title: "ÖZDÜR TURİZM 1 ŞUBAT", code: "FLT-102 · TK (Turkish Airlines)", date: "01.02.2027 02:10", booked: 3, capacity: 40, total: 15350, paid: 4000, reservations: ["GZT-1044"] },
+          { id: "f3", title: "ÖZDÜR TURİZM 24 OCAK", code: "FLT-103 · VF (AJET)", date: "24.01.2027 23:55", booked: 2, capacity: 40, total: 12000, paid: 2500, reservations: ["GZT-1045"] }
         ],
+        selectedFlightId: "f1",
+        flightFilterOpen: false,
+        flightQuery: "",
         filters: {
           agencyQuery: "", agencyType: "Tümü",
-          resQuery: "", resAgency: "Tümü", resStatus: "Tümü", resDate: "",
-          opDate: "2026-12-24", opQuery: "", opType: "Tümü",
+          resQuery: "", resAgency: "Tümü", resStatus: "Tümü", resDateFrom: "", resDateTo: "",
+          opDateFrom: "2026-12-24", opDateTo: "2026-12-24", opQuery: "", opType: "Tümü",
           stayQuery: "", stayCity: "Tümü",
           supQuery: "", supCat: "Tümü", supCity: "Tümü",
           userQuery: "", userRole: "Tümü"
@@ -354,31 +404,21 @@
     }
 
     const ROUTES = [
-      ["Ana Sayfa", "Genel Kasa & Özet"],
-      ["Rezervasyonlar", "Müşteri & Acente Kayıtları"],
-      ["Uçuş Grupları", "Kontenjan & Ödeme Takibi"],
-      ["Acentalar", "Cari, Paket & Kasa"],
-      ["Operasyon", "Günlük Saha Planı"],
-      ["Konaklama", "Otel & Transfer Takibi"],
-      ["Toptancılar", "24 Tedarikçi & Cari Defteri"],
-      ["Muhasebe", "Gider, Tahsilat & Notlar"],
-      ["Aylık Masraflar", "Sabit Gider Planı"],
-      ["Satış ve Komisyon", "Satıcı Hakedişleri"],
-      ["Ödeme Takvimi", "Vadeli Akış"],
-      ["Kullanıcılar", "Roller & Son Giriş"]
+      "Ana Sayfa", "Rezervasyonlar", "Uçuş Grupları", "Acentalar",
+      "Operasyon", "Konaklama", "Toptancılar", "Muhasebe",
+      "Aylık Masraflar", "Satış ve Komisyon", "Ödeme Takvimi", "Kullanıcılar"
     ];
 
     function renderDrawer() {
       const nav = document.getElementById("drawerNav");
       nav.innerHTML = `
-        <div style="padding:4px 8px 14px;border-bottom:1px solid var(--border);margin-bottom:10px;">
+        <div style="padding:4px 8px 12px;border-bottom:1px solid var(--border);margin-bottom:8px;">
           <div style="font-weight:900;font-size:17px;">Ucuz Gezelim</div>
-          <div class="muted">Tur Yönetim SaaS Paneli</div>
         </div>
-        ${ROUTES.map(([r, sub]) => `
+        ${ROUTES.map(r => `
           <button class="nav-btn ${state.route === r ? "active" : ""}" data-route="${r}" type="button">
-            <div>${r}</div>
-            <div style="font-size:11px;opacity:0.75;">${sub}</div>
+            ${NAV_ICONS[r] || ""}
+            <span>${r}</span>
           </button>
         `).join("")}
       `;
@@ -404,7 +444,7 @@
       const a = document.createElement("a");
       a.href = url; a.download = filename; a.click();
       URL.revokeObjectURL(url);
-      toast("CSV / Excel dosyası indirildi.");
+      toast("Excel / CSV dosyası indirildi.");
     }
 
     function renderApp() {
@@ -413,9 +453,7 @@
       document.getElementById("appView").style.display = loggedIn ? "block" : "none";
       if (!loggedIn) return;
 
-      const meta = ROUTES.find(x => x[0] === state.route) || [state.route, ""];
-      document.getElementById("pageTitle").textContent = meta[0];
-      document.getElementById("pageSub").textContent = meta[1];
+      document.getElementById("pageTitle").textContent = state.route;
       document.getElementById("roleSelect").value = state.role;
       document.getElementById("roleBanner").innerHTML = `<b>${state.role}:</b> Aktif oturum: <b>${state.sessionUser}</b> — Tüm ekranlar senkron çalışıyor.`;
 
@@ -423,13 +461,13 @@
       const r = state.route;
       if (r === "Ana Sayfa") area.innerHTML = viewHome();
       else if (r === "Rezervasyonlar") area.innerHTML = viewReservations();
+      else if (r === "Uçuş Grupları") area.innerHTML = viewFlights();
       else if (r === "Acentalar") area.innerHTML = viewAgencies();
       else if (r === "Operasyon") area.innerHTML = viewOperations();
       else if (r === "Konaklama") area.innerHTML = viewStays();
       else if (r === "Toptancılar") area.innerHTML = viewSuppliers();
       else if (r === "Muhasebe") area.innerHTML = viewAccounting();
       else if (r === "Kullanıcılar") area.innerHTML = viewUsers();
-      else if (r === "Uçuş Grupları") area.innerHTML = viewFlights();
       else if (r === "Aylık Masraflar") area.innerHTML = viewMonthlyExpenses();
       else if (r === "Satış ve Komisyon") area.innerHTML = viewCommissions();
       else if (r === "Ödeme Takvimi") area.innerHTML = viewSchedule();
@@ -438,22 +476,178 @@
     }
 
     function viewHome() {
-      const openDebt = state.accounting.expenses.filter(x => !x.paid).reduce((a, b) => a + b.amount, 0);
-      const futureRec = state.accounting.receivablesNotes.reduce((a, b) => a + b.amount, 0);
+      const pendingPayments = state.todayPayments.filter(x => !x.done);
+      const pendingTotal = pendingPayments.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const doneCount = state.todayPayments.filter(x => x.done).length;
+      const db = state.debtBreakdown;
+      const totalDebt = Number(db.hotels || 0) + Number(db.transfers || 0) + Number(db.tours || 0);
+      const totalLiquid = Number(state.accounting.cash || 0) + Number(state.accounting.bank || 0);
+      const netPos = totalLiquid - totalDebt;
+
+      const pct = v => totalDebt > 0 ? Math.min(100, Math.round((v / totalDebt) * 100)) : 0;
+
       return `
         <div class="grid-2">
-          <div class="kpi green"><div class="lbl">Kasadaki nakit</div><div class="val" style="color:#6ee7b7;">${money(state.accounting.cash)}</div><div class="sub">Güncel kasa</div></div>
-          <div class="kpi purple"><div class="lbl">Banka hesabı</div><div class="val" style="color:#c7d2fe;">${money(state.accounting.bank)}</div><div class="sub">Güncel banka</div></div>
-          <div class="kpi amber"><div class="lbl">Açık borç</div><div class="val" style="color:#fca5a5;">${money(openDebt)}</div><div class="sub">Tedarikçi bakiyesi</div></div>
-          <div class="kpi green"><div class="lbl">İleriye dönük alacak</div><div class="val" style="color:#6ee7b7;">${money(futureRec)}</div><div class="sub">${state.accounting.receivablesNotes.length} not kaydı</div></div>
-        </div>
-        <div class="card" style="margin-top:12px;">
-          <div class="row"><b>Hızlı İşlemler</b><span class="badge badge-ok">${state.reservations.length} Rezervasyon</span></div>
-          <div class="grid-2" style="margin-top:10px;">
-            <button class="btn" id="quickNewResBtn" type="button">+ Yeni Rezervasyon</button>
-            <button class="btn btn-ok" id="quickNewPkgBtn" type="button">+ Paket Program</button>
+          <div class="kpi purple">
+            <div class="kpi-top"><div class="lbl">Şu an Mısır'da</div><div class="kpi-icon">👥</div></div>
+            <div class="val">${state.activeGuestsInEgypt}</div>
+            <div class="sub">Aktif misafir sayısı</div>
+          </div>
+          <div class="kpi green">
+            <div class="kpi-top"><div class="lbl">Kasadaki nakit</div><div class="kpi-icon">💵</div></div>
+            <div class="val" style="color:#6ee7b7;">${money(state.accounting.cash)}</div>
+            <div class="sub">Güncel kasa bakiyesi</div>
+          </div>
+          <div class="kpi purple">
+            <div class="kpi-top"><div class="lbl">Banka hesabı</div><div class="kpi-icon">🏦</div></div>
+            <div class="val" style="color:#c7d2fe;">${money(state.accounting.bank)}</div>
+            <div class="sub">Güncel banka bakiyesi</div>
+          </div>
+          <div class="kpi amber">
+            <div class="kpi-top"><div class="lbl">Bugünkü ödemeler</div><div class="kpi-icon">🕒</div></div>
+            <div class="val" style="color:#fcd34d;">${money(pendingTotal)}</div>
+            <div class="sub">${pendingPayments.length} bekleyen işlem</div>
           </div>
         </div>
+
+        <div class="card" style="margin-top:12px;">
+          <div class="row" style="margin-bottom:4px;">
+            <b style="font-size:16px;">Bugünkü ödeme listem</b>
+            <span class="badge">${doneCount}/${state.todayPayments.length} tamamlandı</span>
+          </div>
+          <div class="muted" style="margin-bottom:10px;">Kime ne kadar ödeme yapılacağını işaretleyin veya gerçekleşen tutarı düzenleyin.</div>
+          <button class="btn w-full" id="addTodayPayBtn" type="button">+ Ödeme ekle</button>
+          ${state.todayPayments.map(p => `
+            <div class="pay-row">
+              <div class="row" style="gap:10px;min-width:0;">
+                <input type="checkbox" class="pay-check" data-tp-check="${p.id}" ${p.done ? "checked" : ""} />
+                <div style="min-width:0;">
+                  <div class="${p.done ? "pay-done" : ""}" style="font-weight:700;">${p.title}</div>
+                  <div class="muted ${p.done ? "pay-done" : ""}">${p.note || ""}</div>
+                </div>
+              </div>
+              <div class="row" style="gap:6px;">
+                <b class="${p.done ? "pay-done" : ""}">${money(p.amount)}</b>
+                <button class="icon-btn btn-sm" data-tp-edit="${p.id}" type="button" title="Düzenle">✎</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="debt-box">
+          <div class="row">
+            <div>
+              <div class="muted" style="color:#fca5a5;">Toplam açık borç</div>
+              <div style="font-size:24px;font-weight:900;color:#fca5a5;margin-top:2px;">${money(totalDebt)}</div>
+              <div class="muted">Otel, transfer, tur ve tedarikçi borçlarının toplamı</div>
+            </div>
+            <div class="kpi-icon" style="background:rgba(239,68,68,0.2);color:#fca5a5;">!</div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="row"><span class="muted">Oteller (Konaklama)</span><b>${money(db.hotels)}</b></div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct(db.hotels)}%;background:#f43f5e;"></div></div>
+          </div>
+          <div style="margin-top:10px;">
+            <div class="row"><span class="muted">Transfer & Ulaşım</span><b>${money(db.transfers)}</b></div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct(db.transfers)}%;background:#f59e0b;"></div></div>
+          </div>
+          <div style="margin-top:10px;">
+            <div class="row"><span class="muted">Tur & Safari Tedarikçileri</span><b>${money(db.tours)}</b></div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct(db.tours)}%;background:#635bff;"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="muted" style="letter-spacing:0.06em;font-weight:800;margin-bottom:8px;">LİKİDİTE ÖZETİ</div>
+          <div class="row" style="margin-bottom:6px;"><span class="muted">Toplam Mevcut (Kasa + Banka)</span><b style="color:#6ee7b7;">${money(totalLiquid)}</b></div>
+          <div class="row"><span class="muted">Net Pozisyon (Borç Sonrası)</span><b style="color:${netPos>=0?"#6ee7b7":"#fca5a5"};">${money(netPos)}</b></div>
+        </div>
+      `;
+    }
+
+    function viewFlights() {
+      const q = (state.flightQuery || "").toLowerCase();
+      const flights = state.flights.filter(f => !q || `${f.title} ${f.code} ${f.date}`.toLowerCase().includes(q));
+      const totalCap = state.flights.reduce((a, b) => a + Number(b.capacity || 0), 0);
+      const totalAmt = state.flights.reduce((a, b) => a + Number(b.total || 0), 0);
+      const totalPaid = state.flights.reduce((a, b) => a + Number(b.paid || 0), 0);
+      const totalRem = Math.max(0, totalAmt - totalPaid);
+
+      const selected = state.flights.find(f => f.id === state.selectedFlightId) || state.flights[0];
+      const linkedRes = selected ? state.reservations.filter(r => (selected.reservations || []).includes(r.id)) : [];
+
+      return `
+        <div class="card">
+          <input id="flightSearchInp" placeholder="Grup, misafir, PNR veya otel ara..." value="${state.flightQuery}" style="margin-bottom:8px;" />
+          <div class="grid-3">
+            <button class="btn btn-sm btn-ghost" id="toggleFlightFilterBtn" type="button">Filtreler ▾</button>
+            <button class="btn btn-sm btn-ghost" id="clearFlightFilterBtn" type="button">↻ Temizle</button>
+            <button class="btn btn-sm btn-ok" id="exportFlightBtn" type="button">Excel</button>
+          </div>
+          ${state.flightFilterOpen ? `<div class="muted" style="margin-top:8px;">Aktif uçuş grubu sayısı: ${flights.length}</div>` : ""}
+        </div>
+
+        <div class="grid-2">
+          <div class="kpi purple"><div class="kpi-top"><div class="lbl">Toplam uçuş grubu</div><div class="kpi-icon">✈</div></div><div class="val">${state.flights.length}</div><div class="sub">${totalCap} koltuk kapasitesi</div></div>
+          <div class="kpi green"><div class="kpi-top"><div class="lbl">Uçak toplamı</div><div class="kpi-icon">$</div></div><div class="val" style="color:#6ee7b7;">${money(totalAmt)}</div><div class="sub">Tüm grup anlaşmaları</div></div>
+          <div class="kpi amber"><div class="kpi-top"><div class="lbl">Ödenen</div><div class="kpi-icon">💳</div></div><div class="val" style="color:#fcd34d;">${money(totalPaid)}</div><div class="sub">Uçak firmalarına</div></div>
+          <div class="kpi red"><div class="kpi-top"><div class="lbl">Kalan uçak borcu</div><div class="kpi-icon">!</div></div><div class="val" style="color:#fca5a5;">${money(totalRem)}</div><div class="sub">Ödeme takibinde</div></div>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <b style="font-size:16px;">Uçuş ve kontenjan takibi</b>
+          <div class="muted" style="margin-bottom:10px;">Rezervasyonları uçuş grubuna bağlayın, doluluğu ve ödemeyi izleyin.</div>
+          <button class="btn w-full" id="addFlightBtn" type="button">+ Yeni uçuş grubu</button>
+          ${flights.map(f => {
+            const isSel = selected && selected.id === f.id;
+            const pct = f.capacity > 0 ? Math.min(100, Math.round((f.booked / f.capacity) * 100)) : 0;
+            return `
+              <div class="list-item" style="${isSel ? "border-color:#766eff;" : ""}">
+                <div class="row">
+                  <div>
+                    <b>${f.title}</b>
+                    <div class="muted">${f.code}</div>
+                  </div>
+                  <button class="btn btn-sm ${isSel ? "btn-ok" : "btn-ghost"}" data-select-flight="${f.id}" type="button">${isSel ? "Seçili" : "Seç"}</button>
+                </div>
+                <div class="row" style="margin-top:8px;">
+                  <span class="muted">📅 ${f.date}</span>
+                  <b>${f.booked}/${f.capacity} koltuk</b>
+                </div>
+                <div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:#635bff;"></div></div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        ${selected ? `
+          <div class="card">
+            <b style="font-size:16px;">Uçuş grubu rezervasyonları</b>
+            <div class="muted" style="margin-bottom:8px;">Seçili uçuş grubundaki misafir ve acenta dağılımı</div>
+            <select id="flightPickerSel" style="margin-bottom:8px;">
+              ${state.flights.map(f => `<option value="${f.id}" ${f.id===selected.id?"selected":""}>${f.title} (${f.code.split("·")[0].trim()})</option>`).join("")}
+            </select>
+            <button class="btn w-full" id="linkResToFlightBtn" type="button">+ Bu uçuşa rezervasyon ekle</button>
+            <div class="list-item">
+              <div class="muted">Uçuş: <b style="color:#fff;">${selected.code.split("·")[1] || "TK"}</b></div>
+              <div class="row" style="margin-top:4px;"><span class="muted">Gidiş: <b style="color:#fff;">${selected.date}</b></span><span class="muted">Doluluk: <b style="color:#fff;">${selected.booked} / ${selected.capacity}</b></span></div>
+              <div class="muted" style="margin-top:4px;">Kalan Borç: <b style="color:#fca5a5;">${money(Math.max(0, selected.total - selected.paid))}</b></div>
+            </div>
+            ${linkedRes.map(r => `
+              <div class="list-item">
+                <div class="row">
+                  <div>
+                    <b>${r.guest}</b>
+                    <div class="muted">${r.id} · ${r.agency}</div>
+                    <div class="muted">🏨 ${r.hotel} · <b>${r.pax} kişi</b></div>
+                  </div>
+                  <span class="badge ${r.status==="Onaylandı"?"badge-ok":"badge-warn"}">${r.status || "Onaylandı"}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
       `;
     }
 
@@ -463,11 +657,12 @@
       const agencyCount = state.reservations.length - directCount;
       const list = state.reservations.filter(x => {
         const q = f.resQuery.toLowerCase();
-        const qMatch = !q || `${x.guest} ${x.id} ${x.hotel} ${x.phone} ${x.packageName || ""}`.toLowerCase().includes(q);
+        const qMatch = !q || `${x.guest} ${x.id} ${x.hotel} ${x.phone} ${x.packageName || ""} ${x.city || ""}`.toLowerCase().includes(q);
         const aMatch = f.resAgency === "Tümü" || x.agency === f.resAgency;
         const sMatch = f.resStatus === "Tümü" || (f.resStatus === "Açık Bakiye" ? x.total > x.paid : x.total <= x.paid);
-        const dMatch = !f.resDate || x.date === f.resDate;
-        return qMatch && aMatch && sMatch && dMatch;
+        const dFrom = !f.resDateFrom || x.date >= f.resDateFrom;
+        const dTo = !f.resDateTo || x.date <= f.resDateTo;
+        return qMatch && aMatch && sMatch && dFrom && dTo;
       });
       const agencies = ["Tümü", ...new Set(state.reservations.map(x => x.agency))];
 
@@ -489,12 +684,8 @@
             </select>
           </div>
           <div class="grid-2" style="margin-bottom:8px;">
-            <select id="resCityQuick">
-              <option value="Tümü">Tüm Şehirler</option>
-              <option>Kahire</option>
-              <option>Şarm El Şeyh</option>
-            </select>
-            <input type="date" id="resDateFilter" value="${f.resDate}" />
+            <div><label>Başlangıç Tarihi</label><input type="date" id="resDateFrom" value="${f.resDateFrom}" /></div>
+            <div><label>Bitiş Tarihi</label><input type="date" id="resDateTo" value="${f.resDateTo}" /></div>
           </div>
           <div class="grid-2">
             <button class="btn btn-ok" id="exportResBtn" type="button">Excel / CSV (${list.length})</button>
@@ -504,10 +695,7 @@
 
         <div class="card">
           <div class="row" style="margin-bottom:6px;">
-            <div>
-              <b>Müşteri ve rezervasyon listesi</b>
-              <div class="muted">Detay için karta dokunun</div>
-            </div>
+            <b>Müşteri ve rezervasyon listesi</b>
             <span class="badge">${list.length} kayıt</span>
           </div>
           ${list.map(x => `
@@ -589,18 +777,20 @@
       const f = state.filters;
       const buckets = ["Transfer", "Safari", "Tekne (Dalışlı)", "Tekne (Dalışsız)", "Kahire Turu", "Denizaltı"];
       const filtered = state.operations.filter(o => {
-        const dMatch = !f.opDate || o.date === f.opDate;
+        const dFrom = !f.opDateFrom || o.date >= f.opDateFrom;
+        const dTo = !f.opDateTo || o.date <= f.opDateTo;
         const tMatch = f.opType === "Tümü" || o.type === f.opType;
         const q = f.opQuery.toLowerCase();
         const qMatch = !q || `${o.guest} ${o.hotel} ${o.room} ${o.agency}`.toLowerCase().includes(q);
-        return dMatch && tMatch && qMatch;
+        return dFrom && dTo && tMatch && qMatch;
       });
       return `
         <div class="card">
           <div class="grid-2" style="margin-bottom:8px;">
-            <div><label>Operasyon Tarihi</label><input type="date" id="opDateInput" value="${f.opDate}" /></div>
-            <div><label>Arama</label><input id="opQueryInput" placeholder="Misafir, otel, oda..." value="${f.opQuery}" /></div>
+            <div><label>Başlangıç Tarihi</label><input type="date" id="opDateFrom" value="${f.opDateFrom}" /></div>
+            <div><label>Bitiş Tarihi</label><input type="date" id="opDateTo" value="${f.opDateTo}" /></div>
           </div>
+          <div style="margin-bottom:8px;"><input id="opQueryInput" placeholder="Misafir, otel, oda ara..." value="${f.opQuery}" /></div>
           <div class="chips">
             ${["Tümü", ...buckets].map(t => `
               <button class="chip ${f.opType === t ? "active" : ""}" data-op-type="${t}" type="button">${t}</button>
@@ -782,11 +972,6 @@
       `;
     }
 
-    function viewFlights() {
-      return `<div class="card"><b>Uçuş Grupları</b>${state.flights.map(f => `
-        <div class="list-item"><div class="row"><b>${f.title}</b><span class="badge">${f.booked}/${f.capacity} koltuk</span></div><div class="muted">${f.code} · ${f.date}</div></div>
-      `).join("")}</div>`;
-    }
     function viewMonthlyExpenses() {
       return `<div class="card"><b>Aylık Masraflar</b>${state.expensesMonthly.map(m => `
         <div class="list-item"><div class="row"><b>${m.title}</b><span>${money(m.amount)}</span></div><div class="muted">${m.cat} · Ayın ${m.day}. günü</div></div>
@@ -842,12 +1027,8 @@
           plan[i] = [...document.querySelectorAll(`[data-pkg-day="${i}"]:checked`)].map(c => c.value);
         }
         state.packages.push({
-          id: "pkg-" + Date.now(),
-          name: fd.get("name"),
-          agencyName: fd.get("agencyName"),
-          days,
-          pricePerPerson: Number(fd.get("pricePerPerson")),
-          plan
+          id: "pkg-" + Date.now(), name: fd.get("name"), agencyName: fd.get("agencyName"),
+          days, pricePerPerson: Number(fd.get("pricePerPerson")), plan
         });
         saveState(); closeModal(); renderApp(); toast("Paket program kaydedildi.");
       };
@@ -878,7 +1059,7 @@
             <div><label>Kişi</label><input type="number" name="pax" id="resPaxInp" value="2" min="1" required /></div>
           </div>
           <div class="grid-3" style="margin-bottom:8px;">
-            <div><label>Tarih</label><input type="date" name="date" value="${state.filters.opDate}" required /></div>
+            <div><label>Tarih</label><input type="date" name="date" value="${state.filters.opDateFrom || "2026-12-24"}" required /></div>
             <div><label>Toplam ($)</label><input type="number" name="total" id="resTotalInp" value="1200" required /></div>
             <div><label>Ön Ödeme ($)</label><input type="number" name="paid" value="400" required /></div>
           </div>
@@ -902,27 +1083,18 @@
         const pkg = state.packages.find(p => p.id === pkgSel.value);
         const rec = {
           id: "GZT-" + Math.floor(1050 + Math.random() * 8900),
-          guest: fd.get("guest"),
-          phone: fd.get("phone"),
-          agency: fd.get("agency"),
-          seller: state.sessionUser,
-          city: fd.get("city"),
-          hotel: fd.get("hotel"),
-          room: fd.get("room"),
-          pax: Number(fd.get("pax")),
-          date: fd.get("date"),
-          total: Number(fd.get("total")),
-          paid: Number(fd.get("paid")),
-          packageName: pkg ? pkg.name : "Özel Rezervasyon",
-          plan: pkg ? pkg.plan : {}
+          guest: fd.get("guest"), phone: fd.get("phone"), agency: fd.get("agency"),
+          seller: state.sessionUser, city: fd.get("city"), hotel: fd.get("hotel"),
+          room: fd.get("room"), pax: Number(fd.get("pax")), date: fd.get("date"),
+          total: Number(fd.get("total")), paid: Number(fd.get("paid")), status: "Onaylandı",
+          packageName: pkg ? pkg.name : "Özel Rezervasyon", plan: pkg ? pkg.plan : {}
         };
         state.reservations.unshift(rec);
         if (pkg && pkg.plan[1]) {
           pkg.plan[1].forEach(type => {
             state.operations.unshift({
-              id: "op-" + Date.now() + "-" + type,
-              date: rec.date, type, guest: rec.guest, hotel: rec.hotel,
-              phone: rec.phone, room: rec.room, pax: rec.pax, agency: rec.agency, detail: pkg.name
+              id: "op-" + Date.now() + "-" + type, date: rec.date, type, guest: rec.guest,
+              hotel: rec.hotel, phone: rec.phone, room: rec.room, pax: rec.pax, agency: rec.agency, detail: pkg.name
             });
           });
         }
@@ -975,18 +1147,74 @@
       const f = state.filters;
       const byId = id => document.getElementById(id);
 
-      if (byId("quickNewResBtn")) byId("quickNewResBtn").onclick = openNewReservationModal;
-      if (byId("quickNewPkgBtn")) byId("quickNewPkgBtn").onclick = openPackageBuilderModal;
+      if (byId("addTodayPayBtn")) byId("addTodayPayBtn").onclick = () => {
+        openModal(`<h3>Bugünkü Ödeme Ekle</h3><form id="tpForm"><input name="title" placeholder="Kime ödeme yapılacak" required style="margin-bottom:8px;" /><input name="note" placeholder="Açıklama" style="margin-bottom:8px;" /><input name="amount" type="number" min="1" required style="margin-bottom:8px;" /><button class="btn w-full" type="submit">Ekle</button></form>`);
+        document.getElementById("tpForm").onsubmit = e => {
+          e.preventDefault(); const fd = new FormData(e.target);
+          state.todayPayments.push({ id: "tp-" + Date.now(), title: fd.get("title"), note: fd.get("note"), amount: Number(fd.get("amount")), done: false });
+          saveState(); closeModal(); renderApp();
+        };
+      };
+      document.querySelectorAll("[data-tp-check]").forEach(chk => {
+        chk.onchange = () => {
+          const item = state.todayPayments.find(x => x.id === chk.dataset.tpCheck);
+          if (item) { item.done = chk.checked; saveState(); renderApp(); }
+        };
+      });
+      document.querySelectorAll("[data-tp-edit]").forEach(btn => {
+        btn.onclick = () => {
+          const item = state.todayPayments.find(x => x.id === btn.dataset.tpEdit);
+          if (!item) return;
+          openModal(`<h3>Ödeme Düzenle</h3><form id="tpEditForm"><input name="title" value="${item.title}" required style="margin-bottom:8px;" /><input name="note" value="${item.note || ""}" style="margin-bottom:8px;" /><input name="amount" type="number" value="${item.amount}" required style="margin-bottom:8px;" /><button class="btn w-full" type="submit">Kaydet</button></form>`);
+          document.getElementById("tpEditForm").onsubmit = e => {
+            e.preventDefault(); const fd = new FormData(e.target);
+            item.title = fd.get("title"); item.note = fd.get("note"); item.amount = Number(fd.get("amount"));
+            saveState(); closeModal(); renderApp();
+          };
+        };
+      });
+
+      if (byId("flightSearchInp")) byId("flightSearchInp").oninput = e => { state.flightQuery = e.target.value; renderApp(); };
+      if (byId("toggleFlightFilterBtn")) byId("toggleFlightFilterBtn").onclick = () => { state.flightFilterOpen = !state.flightFilterOpen; renderApp(); };
+      if (byId("clearFlightFilterBtn")) byId("clearFlightFilterBtn").onclick = () => { state.flightQuery = ""; renderApp(); };
+      if (byId("exportFlightBtn")) byId("exportFlightBtn").onclick = () => {
+        exportCSV("ucus-gruplari.csv", [
+          ["Grup", "Kod", "Tarih", "Doluluk", "Kapasite", "Toplam", "Ödenen"],
+          ...state.flights.map(x => [x.title, x.code, x.date, x.booked, x.capacity, x.total, x.paid])
+        ]);
+      };
+      if (byId("addFlightBtn")) byId("addFlightBtn").onclick = () => {
+        openModal(`<h3>Yeni Uçuş Grubu</h3><form id="fltForm"><input name="title" placeholder="Grup adı" required style="margin-bottom:8px;" /><input name="code" value="FLT-104 · TK (Turkish Airlines)" style="margin-bottom:8px;" /><input name="date" value="05.02.2027 09:00" style="margin-bottom:8px;" /><div class="grid-2" style="margin-bottom:8px;"><input name="capacity" type="number" value="40" placeholder="Kapasite" /><input name="total" type="number" value="14000" placeholder="Toplam ($)" /></div><button class="btn w-full" type="submit">Kaydet</button></form>`);
+        document.getElementById("fltForm").onsubmit = e => {
+          e.preventDefault(); const fd = new FormData(e.target);
+          const nf = { id: "f-" + Date.now(), title: fd.get("title"), code: fd.get("code"), date: fd.get("date"), booked: 0, capacity: Number(fd.get("capacity") || 40), total: Number(fd.get("total") || 0), paid: 0, reservations: [] };
+          state.flights.push(nf); state.selectedFlightId = nf.id;
+          saveState(); closeModal(); renderApp();
+        };
+      };
+      document.querySelectorAll("[data-select-flight]").forEach(b => b.onclick = () => { state.selectedFlightId = b.dataset.selectFlight; saveState(); renderApp(); });
+      if (byId("flightPickerSel")) byId("flightPickerSel").onchange = e => { state.selectedFlightId = e.target.value; saveState(); renderApp(); };
+      if (byId("linkResToFlightBtn")) byId("linkResToFlightBtn").onclick = () => {
+        const fl = state.flights.find(x => x.id === state.selectedFlightId);
+        if (!fl) return;
+        openModal(`<h3>Uçuşa Rezervasyon Ekle</h3><form id="linkForm"><select name="resId" style="margin-bottom:8px;">${state.reservations.map(r => `<option value="${r.id}">${r.guest} (${r.id} · ${r.pax} kişi)</option>`).join("")}</select><button class="btn w-full" type="submit">Bağla</button></form>`);
+        document.getElementById("linkForm").onsubmit = e => {
+          e.preventDefault(); const fd = new FormData(e.target);
+          const rid = fd.get("resId");
+          const res = state.reservations.find(x => x.id === rid);
+          if (!fl.reservations.includes(rid)) {
+            fl.reservations.push(rid);
+            fl.booked += Number(res ? res.pax : 1);
+          }
+          saveState(); closeModal(); renderApp();
+        };
+      };
 
       if (byId("resSearch")) byId("resSearch").oninput = e => { f.resQuery = e.target.value; renderApp(); };
       if (byId("resAgencyFilter")) byId("resAgencyFilter").onchange = e => { f.resAgency = e.target.value; renderApp(); };
       if (byId("resStatusFilter")) byId("resStatusFilter").onchange = e => { f.resStatus = e.target.value; renderApp(); };
-      if (byId("resDateFilter")) byId("resDateFilter").onchange = e => { f.resDate = e.target.value; renderApp(); };
-      if (byId("resCityQuick")) byId("resCityQuick").onchange = e => {
-        const city = e.target.value;
-        f.resQuery = city === "Tümü" ? "" : city;
-        renderApp();
-      };
+      if (byId("resDateFrom")) byId("resDateFrom").onchange = e => { f.resDateFrom = e.target.value; renderApp(); };
+      if (byId("resDateTo")) byId("resDateTo").onchange = e => { f.resDateTo = e.target.value; renderApp(); };
       if (byId("openNewResBtn")) byId("openNewResBtn").onclick = openNewReservationModal;
       if (byId("exportResBtn")) byId("exportResBtn").onclick = () => {
         exportCSV("rezervasyonlar.csv", [
@@ -1040,20 +1268,21 @@
         openModal(`<h3>${ag.name} Hareketleri</h3>${ag.cashLog.length ? ag.cashLog.map(l => `<div class="list-item"><b>${l.dir}: ${money(l.amount)}</b><div class="muted">${l.date} · ${l.note}</div></div>`).join("") : `<div class="muted">Hareket yok.</div>`}`);
       });
 
-      if (byId("opDateInput")) byId("opDateInput").onchange = e => { f.opDate = e.target.value; renderApp(); };
+      if (byId("opDateFrom")) byId("opDateFrom").onchange = e => { f.opDateFrom = e.target.value; renderApp(); };
+      if (byId("opDateTo")) byId("opDateTo").onchange = e => { f.opDateTo = e.target.value; renderApp(); };
       if (byId("opQueryInput")) byId("opQueryInput").oninput = e => { f.opQuery = e.target.value; renderApp(); };
-      document.querySelectorAll("[data-op-type]").forEach(b => b.onclick = () => { f.opType = b.dataset.opType; renderApp(); });
+      document.querySelectorAll("[data-op-type]").forEach(b => b.onclick = () => { f.opType = b.dataset.opType; renderApp(); };
       if (byId("openNewOpBtn")) byId("openNewOpBtn").onclick = () => {
         openModal(`<h3>Manuel Operasyon</h3><form id="opForm"><select name="type" style="margin-bottom:8px;">${TOUR_TYPES.map(t=>`<option>${t}</option>`).join("")}</select><input name="guest" placeholder="Misafir" required style="margin-bottom:8px;" /><input name="hotel" placeholder="Otel" required style="margin-bottom:8px;" /><input name="room" placeholder="Oda" value="101" style="margin-bottom:8px;" /><button class="btn w-full" type="submit">Ekle</button></form>`);
         document.getElementById("opForm").onsubmit = e => {
           e.preventDefault(); const fd = new FormData(e.target);
-          state.operations.unshift({ id: "op-" + Date.now(), date: f.opDate, type: fd.get("type"), guest: fd.get("guest"), hotel: fd.get("hotel"), room: fd.get("room"), pax: 2, agency: "Direkt Satış", phone: "" });
+          state.operations.unshift({ id: "op-" + Date.now(), date: f.opDateFrom || "2026-12-24", type: fd.get("type"), guest: fd.get("guest"), hotel: fd.get("hotel"), room: fd.get("room"), pax: 2, agency: "Direkt Satış", phone: "" });
           saveState(); closeModal(); renderApp();
         };
       };
 
       if (byId("stayQueryInput")) byId("stayQueryInput").oninput = e => { f.stayQuery = e.target.value; renderApp(); };
-      document.querySelectorAll("[data-stay-city]").forEach(b => b.onclick = () => { f.stayCity = b.dataset.stayCity; renderApp(); });
+      document.querySelectorAll("[data-stay-city]").forEach(b => b.onclick = () => { f.stayCity = b.dataset.stayCity; renderApp(); };
       if (byId("openNewStayBtn")) byId("openNewStayBtn").onclick = () => {
         openModal(`<h3>Konaklama Ekle</h3><form id="stayForm"><input name="guest" placeholder="Misafir" required style="margin-bottom:8px;" /><select name="city" style="margin-bottom:8px;"><option>Şarm El Şeyh</option><option>Kahire</option><option>Hurgada</option></select><input name="hotel" placeholder="Otel" required style="margin-bottom:8px;" /><button class="btn w-full" type="submit">Ekle</button></form>`);
         document.getElementById("stayForm").onsubmit = e => {
@@ -1065,7 +1294,7 @@
 
       if (byId("supQueryInput")) byId("supQueryInput").oninput = e => { f.supQuery = e.target.value; renderApp(); };
       if (byId("supCitySelect")) byId("supCitySelect").onchange = e => { f.supCity = e.target.value; renderApp(); };
-      document.querySelectorAll("[data-sup-cat]").forEach(b => b.onclick = () => { f.supCat = b.dataset.supCat; renderApp(); });
+      document.querySelectorAll("[data-sup-cat]").forEach(b => b.onclick = () => { f.supCat = b.dataset.supCat; renderApp(); };
       document.querySelectorAll("[data-sup-ledger]").forEach(el => el.onclick = () => openSupplierLedgerModal(el.dataset.supLedger));
       if (byId("openNewSupBtn")) byId("openNewSupBtn").onclick = () => {
         openModal(`<h3>Yeni Toptancı</h3><form id="supForm"><input name="name" placeholder="Ad / Firma" required style="margin-bottom:8px;" /><input name="category" placeholder="Kategori (Safari, Tekne...)" required style="margin-bottom:8px;" /><input name="city" placeholder="Şehir" value="Şarm" style="margin-bottom:8px;" /><button class="btn w-full" type="submit">Ekle</button></form>`);
@@ -1114,7 +1343,7 @@
       });
 
       if (byId("userQueryInput")) byId("userQueryInput").oninput = e => { f.userQuery = e.target.value; renderApp(); };
-      document.querySelectorAll("[data-user-role]").forEach(b => b.onclick = () => { f.userRole = b.dataset.userRole; renderApp(); });
+      document.querySelectorAll("[data-user-role]").forEach(b => b.onclick = () => { f.userRole = b.dataset.userRole; renderApp(); };
       if (byId("openNewUserBtn")) byId("openNewUserBtn").onclick = () => {
         openModal(`<h3>Kullanıcı Ekle</h3><form id="usrForm"><input name="name" placeholder="Ad Soyad" required style="margin-bottom:8px;" /><input name="username" placeholder="Kullanıcı adı" required style="margin-bottom:8px;" /><input name="password" value="1234" required style="margin-bottom:8px;" /><select name="role" style="margin-bottom:8px;"><option>Yönetici</option><option>Rezervasyon</option><option>Operasyon</option><option>Muhasebe</option></select><button class="btn w-full" type="submit">Kaydet</button></form>`);
         document.getElementById("usrForm").onsubmit = e => {
