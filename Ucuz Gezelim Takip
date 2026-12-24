@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ucuz Gezelim - Tur Yönetim Paneli</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --border: #334155;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .app { display: none; min-height: 100vh; }
+    .app.active { display: flex; }
+    aside {
+      width: 260px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .brand { font-weight: 700; font-size: 16px; margin-bottom: 10px; color: var(--accent); }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .nav-btn:hover { background: var(--card); }
+    .nav-btn.active { background: var(--card); border-color: var(--accent); color: var(--accent); }
+    main { flex: 1; padding: 20px; overflow: auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .menu-toggle { display: none; }
+    .btn {
+      background: var(--accent);
+      color: #06121f;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn.success { background: var(--accent-2); color: #052e16; }
+    .btn.danger { background: var(--danger); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13px; }
+    th { background: var(--panel); color: var(--muted); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.65);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 760px; max-height: 90vh; overflow: auto;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+    input, select, textarea {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 10px; font-size: 14px;
+    }
+    .days-box { display: grid; gap: 8px; margin-top: 12px; }
+    .day-row {
+      display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center;
+      background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+    }
+    .row-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+    @media (max-width: 860px) {
+      aside { position: fixed; left: -270px; top: 0; bottom: 0; z-index: 40; transition: .2s; }
+      aside.open { left: 0; }
+      .menu-toggle { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loginView" class="login-wrap">
+    <form id="loginForm" class="login-box">
+      <h2 style="margin:0 0 6px;">Ucuz Gezelim</h2>
+      <p class="muted" style="margin:0 0 16px;">Tur Yönetim Paneli Giriş</p>
+      <div style="display:grid;gap:12px;">
+        <label>Kullanıcı Adı <input id="loginUser" required placeholder="admin" /></label>
+        <label>Şifre <input id="loginPass" type="password" required placeholder="••••••" /></label>
+        <button class="btn" type="submit">Giriş Yap</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="appView" class="app">
+    <aside id="sidebar">
+      <div class="brand">Ucuz Gezelim Panel</div>
+      <div id="navList"></div>
+      <div style="margin-top:auto;display:grid;gap:8px;">
+        <button class="btn secondary" id="exportBtn" type="button">Excel (.xls) Aktar</button>
+        <button class="btn danger" id="logoutBtn" type="button">Çıkış</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="btn secondary menu-toggle" id="menuToggle" type="button">☰</button>
+          <h1 id="pageTitle" style="margin:0;font-size:20px;">Genel Bakış</h1>
+        </div>
+        <button class="btn success" id="openResModal" type="button">+ Yeni Rezervasyon</button>
+      </div>
+      <div id="pageContent"></div>
+    </main>
+  </div>
+
+  <div id="resModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="margin:0 0 14px;">Yeni Rezervasyon</h3>
+      <form id="resForm">
+        <div class="form-grid">
+          <label>Misafir Ad Soyad <input name="guest" required /></label>
+          <label>Telefon / WhatsApp <input name="phone" /></label>
+          <label>Otel Adı <input name="hotel" required /></label>
+          <label>Otel Giriş Zamanı <input name="checkIn" type="datetime-local" required /></label>
+          <label>Otel Çıkış Zamanı <input name="checkOut" type="datetime-local" required /></label>
+          <label>Gidiş Uçuş Tarih/Saat <input name="flightOut" type="datetime-local" required /></label>
+          <label>Dönüş Uçuş Tarih/Saat <input name="flightBack" type="datetime-local" required /></label>
+          <label>Yetişkin Sayısı <input name="adults" type="number" min="1" value="2" required /></label>
+          <label>Çocuk Sayısı <input name="children" type="number" min="0" value="0" /></label>
+          <label>Çocuk Yaşları <input name="childAges" placeholder="Örn: 6, 10" /></label>
+          <label>Toplam Tutar <input name="price" type="number" step="0.01" value="0" /></label>
+          <label>Durum
+            <select name="status">
+              <option>Onaylandı</option>
+              <option>Beklemede</option>
+              <option>Tamamlandı</option>
+              <option>İptal</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div class="muted">Gün Gün Tur Seçimi (Gidiş-Dönüş tarihlerine göre otomatik güncellenir)</div>
+          <div id="daysContainer" class="days-box"></div>
+        </div>
+
+        <div class="row-actions">
+          <button type="button" class="btn secondary" id="closeResModal">İptal</button>
+          <button type="submit" class="btn success">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SCREENS = [
+      "Genel Bakış", "Rezervasyonlar", "Transferler", "Turlar",
+      "Oteller", "Uçuş Takibi", "Acenteler", "Tedarikçiler",
+      "Rehberler", "Kasa & Gelir", "Giderler", "Raporlar"
+    ];
+    const TOURS = [
+      "Havalimanı Transfer", "Çöl ATV Safari", "Ras Muhammed Tekne",
+      "Dalış Turu", "Kahire Turu", "Denizaltı Gezisi", "Yunus Show"
+    ];
+    const STORAGE_KEY = "ucuz_gezelim_state_v1";
+
+    const defaultState = () => ({
+      auth: false,
+      activeScreen: 0,
+      reservations: []
+    });
+
+    function loadState() {
+      try {
+        return { ...defaultState(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+      } catch {
+        return defaultState();
+      }
+    }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    let state = loadState();
+
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const navList = document.getElementById("navList");
+    const pageTitle = document.getElementById("pageTitle");
+    const pageContent = document.getElementById("pageContent");
+    const resModal = document.getElementById("resModal");
+    const resForm = document.getElementById("resForm");
+    const daysContainer = document.getElementById("daysContainer");
+
+    function renderAuth() {
+      loginView.style.display = state.auth ? "none" : "grid";
+      appView.classList.toggle("active", state.auth);
+      if (state.auth) renderAll();
+    }
+
+    function renderNav() {
+      navList.innerHTML = SCREENS.map((name, idx) =>
+        `<button class="nav-btn ${idx === state.activeScreen ? "active" : ""}" data-idx="${idx}">${idx + 1}. ${name}</button>`
+      ).join("");
+      navList.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.activeScreen = Number(btn.dataset.idx);
+          saveState();
+          document.getElementById("sidebar").classList.remove("open");
+          renderPage();
+          renderNav();
+        };
+      });
+    }
+
+    function buildDaysList(outVal, backVal) {
+      daysContainer.innerHTML = "";
+      if (!outVal || !backVal) return;
+      const start = new Date(outVal.slice(0, 10) + "T00:00:00");
+      const end = new Date(backVal.slice(0, 10) + "T00:00:00");
+      if (isNaN(start) || isNaN(end) || end < start) return;
+
+      let dayNum = 1;
+      for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        const iso = d.toISOString().slice(0, 10);
+        const row = document.createElement("div");
+        row.className = "day-row";
+        row.innerHTML = `
+          <div><strong>${dayNum}. Gün</strong><div class="muted">${iso}</div></div>
+          <select data-day="${iso}">
+            <option value="">Tur seçilmedi</option>
+            ${TOURS.map(t => `<option value="${t}">${t}</option>`).join("")}
+          </select>
+        `;
+        daysContainer.appendChild(row);
+        dayNum++;
+      }
+    }
+
+    function renderPage() {
+      const title = SCREENS[state.activeScreen];
+      pageTitle.textContent = title;
+
+      const totalRes = state.reservations.length;
+      const totalPax = state.reservations.reduce((s, r) => s + Number(r.adults || 0) + Number(r.children || 0), 0);
+      const totalRevenue = state.reservations.reduce((s, r) => s + Number(r.price || 0), 0);
+
+      const rowsHtml = state.reservations.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${escapeHtml(r.guest)}</td>
+          <td>${escapeHtml(r.hotel)}</td>
+          <td>${escapeHtml(r.checkIn)} → ${escapeHtml(r.checkOut)}</td>
+          <td>${r.adults}Y / ${r.children}Ç (${escapeHtml(r.childAges || "-")})</td>
+          <td>${Number(r.price || 0).toFixed(2)}</td>
+          <td>${escapeHtml(r.status)}</td>
+          <td><button class="btn danger" style="padding:5px 9px;font-size:12px;" onclick="deleteRes(${r.id})">Sil</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="8" class="muted">Henüz rezervasyon kaydı yok.</td></tr>`;
+
+      pageContent.innerHTML = `
+        <div class="grid">
+          <div class="card"><div class="muted">Toplam Rezervasyon</div><div style="font-size:24px;font-weight:700;">${totalRes}</div></div>
+          <div class="card"><div class="muted">Toplam Misafir</div><div style="font-size:24px;font-weight:700;">${totalPax}</div></div>
+          <div class="card"><div class="muted">Toplam Ciro</div><div style="font-size:24px;font-weight:700;">${totalRevenue.toFixed(2)}</div></div>
+        </div>
+        <div class="card" style="padding:0;overflow:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Misafir</th><th>Otel</th><th>Giriş / Çıkış</th>
+                <th>Kişi</th><th>Tutar</th><th>Durum</th><th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderAll() { renderNav(); renderPage(); }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    window.deleteRes = (id) => {
+      state.reservations = state.reservations.filter(r => r.id !== id);
+      saveState();
+      renderPage();
+    };
+
+    document.getElementById("loginForm").onsubmit = (e) => {
+      e.preventDefault();
+      state.auth = true;
+      saveState();
+      renderAuth();
+    };
+    document.getElementById("logoutBtn").onclick = () => {
+      state.auth = false;
+      saveState();
+      renderAuth();
+    };
+    document.getElementById("menuToggle").onclick = () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    };
+    document.getElementById("openResModal").onclick = () => {
+      resForm.reset();
+      daysContainer.innerHTML = "";
+      resModal.classList.add("open");
+    };
+    document.getElementById("closeResModal").onclick = () => resModal.classList.remove("open");
+
+    resForm.flightOut.addEventListener("change", () => buildDaysList(resForm.flightOut.value, resForm.flightBack.value));
+    resForm.flightBack.addEventListener("change", () => buildDaysList(resForm.flightOut.value, resForm.flightBack.value));
+
+    resForm.onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(resForm);
+      const plan = {};
+      daysContainer.querySelectorAll("select[data-day]").forEach(sel => {
+        if (sel.value) plan[sel.dataset.day] = sel.value;
+      });
+      state.reservations.push({
+        id: Date.now(),
+        guest: fd.get("guest"),
+        phone: fd.get("phone"),
+        hotel: fd.get("hotel"),
+        checkIn: fd.get("checkIn"),
+        checkOut: fd.get("checkOut"),
+        flightOut: fd.get("flightOut"),
+        flightBack: fd.get("flightBack"),
+        adults: Number(fd.get("adults") || 0),
+        children: Number(fd.get("children") || 0),
+        childAges: fd.get("childAges"),
+        price: Number(fd.get("price") || 0),
+        status: fd.get("status"),
+        plan
+      });
+      saveState();
+      resModal.classList.remove("open");
+      renderPage();
+    };
+
+    document.getElementById("exportBtn").onclick = () => {
+      const headers = ["Misafir","Telefon","Otel","Giriş","Çıkış","Gidiş Uçuş","Dönüş Uçuş","Yetişkin","Çocuk","Çocuk Yaşları","Tutar","Durum","Gün Gün Plan"];
+      const lines = [headers.join("\t")];
+      for (const r of state.reservations) {
+        const planText = Object.entries(r.plan || {}).map(([k,v]) => `${k}: ${v}`).join(" | ");
+        lines.push([
+          r.guest, r.phone, r.hotel, r.checkIn, r.checkOut,
+          r.flightOut, r.flightBack, r.adults, r.children, r.childAges,
+          r.price, r.status, planText
+        ].map(v => String(v ?? "").replace(/\t|\r|\n/g, " ")).join("\t"));
+      }
+      const blob = new Blob(["\ufeff" + lines.join("\n")], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ucuz-gezelim-rezervasyonlar.xls";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    renderAuth();
+  </script>
+</body>
+</html>
