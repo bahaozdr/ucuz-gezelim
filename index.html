@@ -6,16 +6,16 @@
   <title>Ucuz Gezelim — Tur Yönetim SaaS Paneli</title>
   <style>
     :root {
-      --bg: #070812;
-      --bg-2: #0d1022;
-      --card: #12162d;
-      --card-2: #171c38;
-      --border: rgba(139, 128, 255, 0.18);
-      --text: #f3f5ff;
-      --muted: #9aa2c7;
-      --primary: #6c5ce7;
-      --primary-2: #7c6cf8;
-      --ok: #22c55e;
+      --bg: #05060f;
+      --bg-2: #0a0d1f;
+      --card: #10142b;
+      --card-2: #151a38;
+      --border: rgba(124, 108, 248, 0.22);
+      --text: #f5f7ff;
+      --muted: #9aa3ca;
+      --primary: #635bff;
+      --primary-2: #766eff;
+      --ok: #10b981;
       --warn: #f59e0b;
       --danger: #ef4444;
       --cyan: #38bdf8;
@@ -23,54 +23,64 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #18143a 0%, var(--bg) 55%);
+      background: radial-gradient(circle at 50% 0%, #1d1649 0%, var(--bg) 58%);
       color: var(--text);
       min-height: 100vh;
     }
-    .app-shell { max-width: 560px; margin: 0 auto; min-height: 100vh; padding: 14px 12px 48px; }
+    .app-shell { max-width: 540px; margin: 0 auto; min-height: 100vh; padding: 14px 12px 56px; }
     .topbar {
       position: sticky; top: 8px; z-index: 20;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(16, 20, 44, 0.92); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px;
-      margin-bottom: 12px;
+      background: rgba(14, 18, 42, 0.92); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 10px 12px;
+      margin-bottom: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.45);
     }
     .icon-btn {
       background: var(--card-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 8px 10px; cursor: pointer; font-weight: 600; font-size: 13px;
+      border-radius: 12px; padding: 8px 11px; cursor: pointer; font-weight: 700; font-size: 13px;
     }
-    .brand-title { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-wrap { min-width: 0; }
+    .brand-title { font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .role-select {
-      background: #0b0e1e; color: var(--text); border: 1px solid rgba(34,197,94,0.45);
-      border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+      background: #090c1d; color: var(--text); border: 1px solid rgba(16,185,129,0.55);
+      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 700;
     }
     .banner {
-      background: rgba(108, 92, 231, 0.16); border: 1px solid rgba(124, 108, 248, 0.35);
-      border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: #dcd8ff; margin-bottom: 12px;
+      background: linear-gradient(90deg, rgba(99,91,255,0.22), rgba(16,185,129,0.12));
+      border: 1px solid rgba(118, 110, 255, 0.38);
+      border-radius: 16px; padding: 11px 13px; font-size: 12.5px; color: #e4e2ff; margin-bottom: 12px;
     }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; margin-bottom: 12px;
+      background: linear-gradient(180deg, rgba(21,26,56,0.92), rgba(14,18,41,0.96));
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
     }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .kpi {
+      background: rgba(9, 12, 29, 0.85); border: 1px solid var(--border);
+      border-radius: 15px; padding: 12px;
+    }
+    .kpi.green { border-color: rgba(16,185,129,0.35); }
+    .kpi.purple { border-color: rgba(99,91,255,0.45); }
+    .kpi.amber { border-color: rgba(245,158,11,0.35); }
     .kpi .lbl { font-size: 11.5px; color: var(--muted); }
     .kpi .val { font-size: 20px; font-weight: 800; margin-top: 4px; }
     .kpi .sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .btn {
-      background: var(--primary); color: #fff; border: none; border-radius: 12px;
-      padding: 10px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), #5448ff); color: #fff; border: none;
+      border-radius: 13px; padding: 11px 14px; font-weight: 700; font-size: 13.5px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn:hover { background: var(--primary-2); }
+    .btn:hover { filter: brightness(1.08); }
     .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
-    .btn-ok { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid rgba(34,197,94,0.4); }
-    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.4); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+    .btn-ok { background: linear-gradient(135deg, #059669, #10b981); color: #ecfdf5; border: none; }
+    .btn-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    .btn-sm { padding: 8px 11px; font-size: 12px; border-radius: 11px; }
     .w-full { width: 100%; }
     input, select, textarea {
-      width: 100%; background: #0a0d1c; color: var(--text); border: 1px solid var(--border);
+      width: 100%; background: #080b19; color: var(--text); border: 1px solid var(--border);
       border-radius: 12px; padding: 10px 12px; font-size: 13.5px;
     }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
@@ -78,27 +88,30 @@
     .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin: 8px 0; }
     .chip {
       background: var(--card-2); color: var(--muted); border: 1px solid var(--border);
-      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .chip.active { background: var(--primary); color: #fff; border-color: transparent; }
     .list-item {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; margin-top: 8px;
+      background: rgba(10, 13, 31, 0.85); border: 1px solid var(--border); border-radius: 15px;
+      padding: 12px; margin-top: 9px;
     }
     .badge {
-      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: rgba(108, 92, 231, 0.22); color: #d5cfff;
+      display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(99, 91, 255, 0.24); color: #dcd8ff; border: 1px solid rgba(124,108,248,0.35);
     }
-    .badge-ok { background: rgba(34,197,94,0.18); color: #86efac; }
-    .badge-warn { background: rgba(245,158,11,0.18); color: #fcd34d; }
-    .badge-danger { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .badge-direct { background: rgba(16,185,129,0.2); color: #6ee7b7; border-color: rgba(16,185,129,0.45); }
+    .badge-mavi { background: rgba(99,91,255,0.26); color: #c7d2fe; border-color: rgba(99,91,255,0.5); }
+    .badge-gunes { background: rgba(245,158,11,0.2); color: #fcd34d; border-color: rgba(245,158,11,0.45); }
+    .badge-ok { background: rgba(16,185,129,0.18); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+    .badge-warn { background: rgba(245,158,11,0.18); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+    .badge-danger { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
     .muted { color: var(--muted); font-size: 12px; }
     .drawer-backdrop, .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(3, 4, 10, 0.72); z-index: 50; display: none;
+      position: fixed; inset: 0; background: rgba(3, 4, 10, 0.75); z-index: 50; display: none;
     }
     .drawer-backdrop.open, .modal-backdrop.open { display: flex; }
     .drawer {
-      width: 280px; max-width: 85vw; height: 100%; background: #0d1022;
+      width: 285px; max-width: 85vw; height: 100%; background: #0c0f22;
       border-right: 1px solid var(--border); padding: 16px 12px; overflow-y: auto;
     }
     .nav-btn {
@@ -114,11 +127,11 @@
     }
     .login-box { max-width: 400px; margin: 48px auto; }
     .logo-badge {
-      width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 18px;
-      background: linear-gradient(135deg, #6c5ce7, #22c55e); display: grid; place-items: center;
-      font-weight: 900; font-size: 20px; color: #fff;
+      width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 20px;
+      background: linear-gradient(135deg, #635bff, #10b981); display: grid; place-items: center;
+      font-weight: 900; font-size: 22px; color: #fff;
     }
-    .day-box { background: #0b0e1e; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 8px; }
+    .day-box { background: #090c1d; border: 1px solid var(--border); border-radius: 13px; padding: 10px; margin-top: 8px; }
     .tour-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
     .check-pill {
       display: flex; align-items: center; gap: 6px; background: var(--card-2);
@@ -157,7 +170,10 @@
     <header class="topbar">
       <div class="row" style="gap:8px;min-width:0;">
         <button class="icon-btn" id="openDrawerBtn" type="button">☰</button>
-        <div class="brand-title" id="pageTitle">Ana Sayfa</div>
+        <div class="brand-wrap">
+          <div class="brand-title" id="pageTitle">Rezervasyonlar</div>
+          <div class="brand-sub" id="pageSub">Müşteri & Acente Kayıtları</div>
+        </div>
       </div>
       <div class="row" style="gap:6px;">
         <select class="role-select" id="roleSelect">
@@ -188,7 +204,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "ucuz_gezelim_saas_v2";
+    const STORAGE_KEY = "ucuz_gezelim_saas_v3";
     const memoryStore = {};
     const TOUR_TYPES = [
       "Transfer",
@@ -220,6 +236,18 @@
       try { localStorage.setItem(key, val); } catch (_) { memoryStore[key] = val; }
     }
 
+    function agencyBadgeClass(name) {
+      if (name === "Direkt Satış") return "badge badge-direct";
+      if (name === "Mavi Rota") return "badge badge-mavi";
+      if (name === "Güneş Turizm") return "badge badge-gunes";
+      return "badge";
+    }
+
+    function money(n) {
+      const sign = n < 0 ? "-" : "";
+      return sign + "$" + Math.abs(Number(n || 0)).toLocaleString("en-US");
+    }
+
     function defaultState() {
       const suppliers = SUPPLIERS_24.map(([name, category, city], idx) => ({
         id: "sup-" + (idx + 1),
@@ -234,7 +262,7 @@
       return {
         sessionUser: null,
         role: "Ana Yönetici",
-        route: "Ana Sayfa",
+        route: "Rezervasyonlar",
         users: [
           { id: "u1", name: "Baha Özdür", username: "admin", password: "1234", role: "Yönetici", status: "Aktif", lastLogin: "2026-12-24 16:13" },
           { id: "u2", name: "Enes Demir", username: "enes", password: "1234", role: "Rezervasyon", status: "Aktif", lastLogin: "Henüz girmedi" }
@@ -247,22 +275,26 @@
         packages: [
           {
             id: "pkg1",
+            name: "Kahire & Piramit 3 Günlük Paket",
+            agencyName: "Direkt Satış",
+            days: 3,
+            pricePerPerson: 737.5,
+            plan: { 1: ["Transfer"], 2: ["Kahire Turu"], 3: ["Transfer"] }
+          },
+          {
+            id: "pkg2",
             name: "Şarm 4 Gece Macera Paketi",
             agencyName: "Mavi Rota",
             days: 4,
-            pricePerPerson: 650,
-            plan: {
-              1: ["Transfer"],
-              2: ["Safari"],
-              3: ["Tekne (Dalışlı)"],
-              4: ["Transfer"]
-            }
+            pricePerPerson: 525,
+            plan: { 1: ["Transfer"], 2: ["Safari"], 3: ["Tekne (Dalışlı)"], 4: ["Transfer"] }
           }
         ],
         reservations: [
-          { id: "GZT-1042", guest: "Elif Kaya", phone: "+90 532 111 22 33", agency: "Direkt Satış", seller: "Enes", hotel: "Triumph Luxury Hotel", room: "412", pax: 2, date: "2026-12-24", total: 1475, paid: 1000, packageName: "Özel Paket", plan: { 1: ["Transfer", "Kahire Turu"] } },
-          { id: "GZT-1043", guest: "Mert Yıldız", phone: "+90 555 444 18 20", agency: "Mavi Rota", seller: "Enes", hotel: "Park Regency Sharm El Sheikh", room: "208", pax: 4, date: "2026-12-24", total: 2100, paid: 2100, packageName: "Şarm 4 Gece Macera Paketi", plan: { 1: ["Safari"] } },
-          { id: "GZT-1044", guest: "Seda Akın", phone: "+90 530 790 45 65", agency: "Güneş Turizm", seller: "Baha", hotel: "Pyramisa Beach Resort", room: "305", pax: 2, date: "2026-12-25", total: 1800, paid: 800, packageName: "Kahire Klasik", plan: { 1: ["Tekne (Dalışsız)"] } }
+          { id: "GZT-1042", guest: "Elif Kaya", phone: "+90 532 111 22 33", agency: "Direkt Satış", seller: "Enes", hotel: "Triumph Luxury Hotel", city: "Kahire", room: "412", pax: 2, date: "2026-12-24", total: 1475, paid: 1000, packageName: "Kahire & Piramit 3 Günlük Paket", plan: { 1: ["Transfer", "Kahire Turu"] } },
+          { id: "GZT-1043", guest: "Mert Yıldız", phone: "+90 555 444 18 20", agency: "Mavi Rota", seller: "Enes", hotel: "Park Regency Sharm El Sheikh", city: "Şarm El Şeyh", room: "208", pax: 4, date: "2026-12-24", total: 2100, paid: 2100, packageName: "Şarm 4 Gece Macera Paketi", plan: { 1: ["Safari"] } },
+          { id: "GZT-1044", guest: "Seda Akın", phone: "+90 530 790 45 65", agency: "Güneş Turizm", seller: "Baha", hotel: "Pyramisa Beach Resort", city: "Kahire", room: "305", pax: 2, date: "2026-12-25", total: 1800, paid: 800, packageName: "Kahire Klasik", plan: { 1: ["Tekne (Dalışsız)"] } },
+          { id: "GZT-1045", guest: "Burak Şen", phone: "+90 536 322 77 10", agency: "Mavi Rota", seller: "Enes", hotel: "Sea Beach Aqua Park", city: "Şarm El Şeyh", room: "118", pax: 3, date: "2026-12-26", total: 1850, paid: 600, packageName: "Şarm Tekne & Safari", plan: { 1: ["Tekne (Dalışlı)"] } }
         ],
         operations: [
           { id: "op1", date: "2026-12-24", type: "Transfer", guest: "Elif Kaya", hotel: "Triumph Luxury Hotel", phone: "+90 532 111 22 33", room: "412", pax: 2, agency: "Direkt Satış", detail: "Minibüs 2 • Ahmed" },
@@ -298,7 +330,7 @@
         ],
         filters: {
           agencyQuery: "", agencyType: "Tümü",
-          resQuery: "", resAgency: "Tümü", resStatus: "Tümü",
+          resQuery: "", resAgency: "Tümü", resStatus: "Tümü", resDate: "",
           opDate: "2026-12-24", opQuery: "", opType: "Tümü",
           stayQuery: "", stayCity: "Tümü",
           supQuery: "", supCat: "Tümü", supCity: "Tümü",
@@ -322,20 +354,32 @@
     }
 
     const ROUTES = [
-      "Ana Sayfa", "Rezervasyonlar", "Uçuş Grupları", "Acentalar",
-      "Operasyon", "Konaklama", "Toptancılar", "Muhasebe",
-      "Aylık Masraflar", "Satış ve Komisyon", "Ödeme Takvimi", "Kullanıcılar"
+      ["Ana Sayfa", "Genel Kasa & Özet"],
+      ["Rezervasyonlar", "Müşteri & Acente Kayıtları"],
+      ["Uçuş Grupları", "Kontenjan & Ödeme Takibi"],
+      ["Acentalar", "Cari, Paket & Kasa"],
+      ["Operasyon", "Günlük Saha Planı"],
+      ["Konaklama", "Otel & Transfer Takibi"],
+      ["Toptancılar", "24 Tedarikçi & Cari Defteri"],
+      ["Muhasebe", "Gider, Tahsilat & Notlar"],
+      ["Aylık Masraflar", "Sabit Gider Planı"],
+      ["Satış ve Komisyon", "Satıcı Hakedişleri"],
+      ["Ödeme Takvimi", "Vadeli Akış"],
+      ["Kullanıcılar", "Roller & Son Giriş"]
     ];
 
     function renderDrawer() {
       const nav = document.getElementById("drawerNav");
       nav.innerHTML = `
         <div style="padding:4px 8px 14px;border-bottom:1px solid var(--border);margin-bottom:10px;">
-          <div style="font-weight:800;font-size:16px;">Ucuz Gezelim</div>
-          <div class="muted">Tur Yönetim Paneli</div>
+          <div style="font-weight:900;font-size:17px;">Ucuz Gezelim</div>
+          <div class="muted">Tur Yönetim SaaS Paneli</div>
         </div>
-        ${ROUTES.map(r => `
-          <button class="nav-btn ${state.route === r ? "active" : ""}" data-route="${r}" type="button">${r}</button>
+        ${ROUTES.map(([r, sub]) => `
+          <button class="nav-btn ${state.route === r ? "active" : ""}" data-route="${r}" type="button">
+            <div>${r}</div>
+            <div style="font-size:11px;opacity:0.75;">${sub}</div>
+          </button>
         `).join("")}
       `;
       nav.querySelectorAll("[data-route]").forEach(btn => {
@@ -350,16 +394,17 @@
 
     function openDrawer() { renderDrawer(); document.getElementById("drawerBackdrop").classList.add("open"); }
     function closeDrawer() { document.getElementById("drawerBackdrop").classList.remove("open"); }
-
-    function openModal(html) {
-      document.getElementById("modalBox").innerHTML = html;
-      document.getElementById("modalBackdrop").classList.add("open");
-    }
+    function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.add("open"); }
     function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
 
-    function money(n) {
-      const sign = n < 0 ? "-" : "";
-      return sign + "$" + Math.abs(Number(n || 0)).toLocaleString("en-US");
+    function exportCSV(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+      toast("CSV / Excel dosyası indirildi.");
     }
 
     function renderApp() {
@@ -368,9 +413,11 @@
       document.getElementById("appView").style.display = loggedIn ? "block" : "none";
       if (!loggedIn) return;
 
-      document.getElementById("pageTitle").textContent = state.route;
+      const meta = ROUTES.find(x => x[0] === state.route) || [state.route, ""];
+      document.getElementById("pageTitle").textContent = meta[0];
+      document.getElementById("pageSub").textContent = meta[1];
       document.getElementById("roleSelect").value = state.role;
-      document.getElementById("roleBanner").innerHTML = `<b>${state.role}:</b> Aktif oturum: <b>${state.sessionUser}</b> — Tüm modüller senkron çalışıyor.`;
+      document.getElementById("roleBanner").innerHTML = `<b>${state.role}:</b> Aktif oturum: <b>${state.sessionUser}</b> — Tüm ekranlar senkron çalışıyor.`;
 
       const area = document.getElementById("contentArea");
       const r = state.route;
@@ -395,17 +442,91 @@
       const futureRec = state.accounting.receivablesNotes.reduce((a, b) => a + b.amount, 0);
       return `
         <div class="grid-2">
-          <div class="kpi"><div class="lbl">Kasadaki nakit</div><div class="val">${money(state.accounting.cash)}</div><div class="sub">Güncel kasa</div></div>
-          <div class="kpi"><div class="lbl">Banka hesabı</div><div class="val">${money(state.accounting.bank)}</div><div class="sub">Güncel banka</div></div>
-          <div class="kpi"><div class="lbl">Açık borç</div><div class="val" style="color:#fca5a5;">${money(openDebt)}</div><div class="sub">Tedarikçi bakiyesi</div></div>
-          <div class="kpi"><div class="lbl">İleriye dönük alacak</div><div class="val" style="color:#86efac;">${money(futureRec)}</div><div class="sub">${state.accounting.receivablesNotes.length} not kaydı</div></div>
+          <div class="kpi green"><div class="lbl">Kasadaki nakit</div><div class="val" style="color:#6ee7b7;">${money(state.accounting.cash)}</div><div class="sub">Güncel kasa</div></div>
+          <div class="kpi purple"><div class="lbl">Banka hesabı</div><div class="val" style="color:#c7d2fe;">${money(state.accounting.bank)}</div><div class="sub">Güncel banka</div></div>
+          <div class="kpi amber"><div class="lbl">Açık borç</div><div class="val" style="color:#fca5a5;">${money(openDebt)}</div><div class="sub">Tedarikçi bakiyesi</div></div>
+          <div class="kpi green"><div class="lbl">İleriye dönük alacak</div><div class="val" style="color:#6ee7b7;">${money(futureRec)}</div><div class="sub">${state.accounting.receivablesNotes.length} not kaydı</div></div>
         </div>
         <div class="card" style="margin-top:12px;">
-          <div class="row"><b>Hızlı İşlemler</b><span class="badge">${state.reservations.length} Rezervasyon</span></div>
+          <div class="row"><b>Hızlı İşlemler</b><span class="badge badge-ok">${state.reservations.length} Rezervasyon</span></div>
           <div class="grid-2" style="margin-top:10px;">
             <button class="btn" id="quickNewResBtn" type="button">+ Yeni Rezervasyon</button>
-            <button class="btn btn-ghost" id="quickNewPkgBtn" type="button">+ Paket Program</button>
+            <button class="btn btn-ok" id="quickNewPkgBtn" type="button">+ Paket Program</button>
           </div>
+        </div>
+      `;
+    }
+
+    function viewReservations() {
+      const f = state.filters;
+      const directCount = state.reservations.filter(x => x.agency === "Direkt Satış").length;
+      const agencyCount = state.reservations.length - directCount;
+      const list = state.reservations.filter(x => {
+        const q = f.resQuery.toLowerCase();
+        const qMatch = !q || `${x.guest} ${x.id} ${x.hotel} ${x.phone} ${x.packageName || ""}`.toLowerCase().includes(q);
+        const aMatch = f.resAgency === "Tümü" || x.agency === f.resAgency;
+        const sMatch = f.resStatus === "Tümü" || (f.resStatus === "Açık Bakiye" ? x.total > x.paid : x.total <= x.paid);
+        const dMatch = !f.resDate || x.date === f.resDate;
+        return qMatch && aMatch && sMatch && dMatch;
+      });
+      const agencies = ["Tümü", ...new Set(state.reservations.map(x => x.agency))];
+
+      return `
+        <div class="grid-3" style="margin-bottom:10px;">
+          <div class="kpi purple"><div class="lbl">Toplam Kayıt</div><div class="val">${state.reservations.length}</div></div>
+          <div class="kpi green"><div class="lbl">Direkt Satış</div><div class="val" style="color:#6ee7b7;">${directCount}</div></div>
+          <div class="kpi amber"><div class="lbl">Acente</div><div class="val" style="color:#c7d2fe;">${agencyCount}</div></div>
+        </div>
+
+        <div class="card">
+          <input id="resSearch" placeholder="İsim, telefon, otel veya rezervasyon no ara..." value="${f.resQuery}" style="margin-bottom:8px;" />
+          <div class="grid-2" style="margin-bottom:8px;">
+            <select id="resAgencyFilter">
+              ${agencies.map(a => `<option ${f.resAgency===a?"selected":""}>${a}</option>`).join("")}
+            </select>
+            <select id="resStatusFilter">
+              ${["Tümü", "Açık Bakiye", "Tamamlandı"].map(s => `<option ${f.resStatus===s?"selected":""}>${s}</option>`).join("")}
+            </select>
+          </div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <select id="resCityQuick">
+              <option value="Tümü">Tüm Şehirler</option>
+              <option>Kahire</option>
+              <option>Şarm El Şeyh</option>
+            </select>
+            <input type="date" id="resDateFilter" value="${f.resDate}" />
+          </div>
+          <div class="grid-2">
+            <button class="btn btn-ok" id="exportResBtn" type="button">Excel / CSV (${list.length})</button>
+            <button class="btn" id="openNewResBtn" type="button">+ Yeni rezervasyon</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="margin-bottom:6px;">
+            <div>
+              <b>Müşteri ve rezervasyon listesi</b>
+              <div class="muted">Detay için karta dokunun</div>
+            </div>
+            <span class="badge">${list.length} kayıt</span>
+          </div>
+          ${list.map(x => `
+            <div class="list-item" data-res-detail="${x.id}" style="cursor:pointer;">
+              <div class="row" style="align-items:flex-start;">
+                <div>
+                  <div style="font-weight:800;font-size:15px;">${x.guest}</div>
+                  <div class="muted">${x.id} · ${x.pax} kişi · Oda ${x.room}</div>
+                </div>
+                <span class="${agencyBadgeClass(x.agency)}">${x.agency}</span>
+              </div>
+              <div class="muted" style="margin-top:8px;">🏨 ${x.hotel} (${x.city || "Şarm El Şeyh"})</div>
+              <div class="muted" style="margin-top:3px;">📦 ${x.packageName || "Standart Paket"}</div>
+              <div class="row" style="margin-top:8px;">
+                <span class="muted" style="color:#6ee7b7;">📞 ${x.phone}</span>
+                <span style="font-weight:800;font-size:16px;">${money(x.total)}</span>
+              </div>
+            </div>
+          `).join("")}
         </div>
       `;
     }
@@ -419,8 +540,8 @@
       });
       return `
         <div class="card">
-          <div class="row" style="flex-wrap:wrap;gap:8px;">
-            <input id="agSearch" placeholder="Acenta ara..." value="${f.agencyQuery}" style="flex:1;min-width:160px;" />
+          <div class="grid-2" style="gap:8px;margin-bottom:8px;">
+            <input id="agSearch" placeholder="Acenta ara..." value="${f.agencyQuery}" style="grid-column:1 / -1;" />
             <button class="btn btn-sm" id="openNewAgencyBtn" type="button">+ Yeni Acenta</button>
             <button class="btn btn-sm btn-ok" id="openPkgBuilderBtn" type="button">+ Paket Program Oluştur</button>
           </div>
@@ -436,7 +557,7 @@
             <div class="row">
               <div>
                 <div style="font-weight:800;font-size:15px;">${ag.name}</div>
-                <span class="badge">${ag.type}</span>
+                <span class="${agencyBadgeClass(ag.name)}">${ag.type}</span>
               </div>
               <div style="text-align:right;">
                 <div class="muted">AÇIK CARİ</div>
@@ -452,62 +573,15 @@
         `).join("")}
 
         <div class="card">
-          <div class="row" style="margin-bottom:8px;"><b>Kayıtlı Paket Programlar</b><span class="badge">${state.packages.length} Paket</span></div>
+          <div class="row" style="margin-bottom:8px;"><b>Kayıtlı Paket Programlar</b><span class="badge badge-ok">${state.packages.length} Paket</span></div>
           ${state.packages.map(p => `
             <div class="list-item">
-              <div class="row"><b>${p.name}</b><span class="badge-ok badge">${money(p.pricePerPerson)} / kişi</span></div>
+              <div class="row"><b>${p.name}</b><span class="badge badge-ok">${money(p.pricePerPerson)} / kişi</span></div>
               <div class="muted">${p.agencyName} • ${p.days} Gün</div>
               <div class="muted" style="margin-top:4px;">${Object.entries(p.plan).map(([d, arr]) => `${d}. Gün: ${arr.join(", ") || "-"}`).join(" | ")}</div>
             </div>
           `).join("")}
         </div>
-      `;
-    }
-
-    function viewReservations() {
-      const f = state.filters;
-      const list = state.reservations.filter(x => {
-        const q = f.resQuery.toLowerCase();
-        const qMatch = !q || `${x.guest} ${x.id} ${x.hotel} ${x.phone}`.toLowerCase().includes(q);
-        const aMatch = f.resAgency === "Tümü" || x.agency === f.resAgency;
-        const sMatch = f.resStatus === "Tümü" || (f.resStatus === "Açık Bakiye" ? x.total > x.paid : x.total <= x.paid);
-        return qMatch && aMatch && sMatch;
-      });
-      const agencies = ["Tümü", ...new Set(state.reservations.map(x => x.agency))];
-      return `
-        <div class="card">
-          <div class="grid-3" style="margin-bottom:10px;">
-            <div class="kpi"><div class="lbl">Toplam Kayıt</div><div class="val">${state.reservations.length}</div></div>
-            <div class="kpi"><div class="lbl">Ciro</div><div class="val">${money(state.reservations.reduce((a,b)=>a+b.total,0))}</div></div>
-            <div class="kpi"><div class="lbl">Filtreli</div><div class="val">${list.length}</div></div>
-          </div>
-          <input id="resSearch" placeholder="İsim, telefon, otel veya rezervasyon no ara..." value="${f.resQuery}" style="margin-bottom:8px;" />
-          <div class="grid-2" style="margin-bottom:8px;">
-            <select id="resAgencyFilter">
-              ${agencies.map(a => `<option ${f.resAgency===a?"selected":""}>${a}</option>`).join("")}
-            </select>
-            <select id="resStatusFilter">
-              ${["Tümü", "Açık Bakiye", "Tamamlandı"].map(s => `<option ${f.resStatus===s?"selected":""}>${s}</option>`).join("")}
-            </select>
-          </div>
-          <button class="btn w-full" id="openNewResBtn" type="button">+ Yeni Rezervasyon (Paket Program Destekli)</button>
-        </div>
-
-        ${list.map(x => `
-          <div class="card">
-            <div class="row">
-              <div>
-                <div style="font-weight:800;">${x.guest} <span class="muted">· ${x.id}</span></div>
-                <div class="muted">${x.hotel} · Oda ${x.room} · ${x.pax} kişi · ${x.packageName || "Standart"}</div>
-              </div>
-              <div style="text-align:right;">
-                <span class="badge">${x.agency}</span>
-                <div style="font-weight:800;margin-top:4px;">${money(x.total)}</div>
-              </div>
-            </div>
-            <div class="muted" style="margin-top:6px;">Ödenen: ${money(x.paid)} · Kalan: ${money(Math.max(0, x.total - x.paid))} · ${x.phone}</div>
-          </div>
-        `).join("")}
       `;
     }
 
@@ -537,14 +611,15 @@
 
         ${buckets.filter(b => f.opType === "Tümü" || f.opType === b).map(b => {
           const items = filtered.filter(o => o.type === b);
+          const badgeCls = b.includes("Dalışlı") ? "badge badge-ok" : b.includes("Dalışsız") ? "badge badge-warn" : "badge badge-mavi";
           return `
             <div class="card">
-              <div class="row"><b>${b}</b><span class="badge">${items.length} kayıt</span></div>
+              <div class="row"><b>${b}</b><span class="${badgeCls}">${items.length} kayıt</span></div>
               ${items.length ? items.map(it => `
                 <div class="list-item">
-                  <div class="row"><b>${it.guest}</b><span class="badge-ok badge">Oda ${it.room}</span></div>
-                  <div class="muted">${it.hotel} · ${it.pax} kişi · ${it.agency}</div>
-                  <div class="muted">${it.detail || ""} · ${it.phone || ""}</div>
+                  <div class="row"><b>${it.guest}</b><span class="badge badge-direct">Oda ${it.room}</span></div>
+                  <div class="muted">${it.hotel} · ${it.pax} kişi · <span class="${agencyBadgeClass(it.agency)}">${it.agency}</span></div>
+                  <div class="muted" style="margin-top:4px;">${it.detail || ""} · ${it.phone || ""}</div>
                 </div>
               `).join("") : `<div class="muted" style="margin-top:8px;">Bu filtrede kayıt yok.</div>`}
             </div>
@@ -573,9 +648,9 @@
         </div>
         ${list.map(s => `
           <div class="card">
-            <div class="row"><b>${s.guest}</b><span class="badge">${s.city}</span></div>
+            <div class="row"><b>${s.guest}</b><span class="badge badge-ok">${s.city}</span></div>
             <div class="muted">${s.hotel} · ${s.checkIn} → ${s.checkOut}</div>
-            <div class="muted" style="margin-top:4px;">${s.rooms} oda · ${s.pax} kişi · ${s.transfer} · ${s.agency}</div>
+            <div class="muted" style="margin-top:4px;">${s.rooms} oda · ${s.pax} kişi · ${s.transfer} · <span class="${agencyBadgeClass(s.agency)}">${s.agency}</span></div>
           </div>
         `).join("")}
       `;
@@ -595,8 +670,8 @@
       return `
         <div class="card">
           <div class="grid-2" style="margin-bottom:8px;">
-            <div class="kpi"><div class="lbl">Toplam Toptancı</div><div class="val">${state.suppliers.length}</div></div>
-            <div class="kpi"><div class="lbl">Filtreli</div><div class="val">${list.length}</div></div>
+            <div class="kpi purple"><div class="lbl">Toplam Toptancı</div><div class="val">${state.suppliers.length}</div></div>
+            <div class="kpi green"><div class="lbl">Filtreli</div><div class="val" style="color:#6ee7b7;">${list.length}</div></div>
           </div>
           <input id="supQueryInput" placeholder="Toptancı ara (ör. Mustafa)..." value="${f.supQuery}" style="margin-bottom:8px;" />
           <div class="grid-2" style="margin-bottom:8px;">
@@ -619,8 +694,8 @@
                   <div class="muted"><span class="badge">${s.category}</span> · ${s.city}</div>
                 </div>
                 <div style="text-align:right;">
-                  <div style="font-size:12px;color:#86efac;">Giren: ${money(inc)}</div>
-                  <div style="font-size:12px;color:#fca5a5;">Çıkan: ${money(out)}</div>
+                  <div style="font-size:12px;color:#6ee7b7;font-weight:700;">Giren: ${money(inc)}</div>
+                  <div style="font-size:12px;color:#fca5a5;font-weight:700;">Çıkan: ${money(out)}</div>
                 </div>
               </div>
             </div>
@@ -633,7 +708,7 @@
       const acc = state.accounting;
       return `
         <div class="card">
-          <div class="row" style="margin-bottom:10px;"><b>Gider & Ödeme Yönetimi</b><span class="badge">Cari Senkron</span></div>
+          <div class="row" style="margin-bottom:10px;"><b>Gider & Ödeme Yönetimi</b><span class="badge badge-ok">Cari Senkron</span></div>
           <div class="grid-2">
             <button class="btn btn-danger" id="addExpenseBtn" type="button">+ Gider Ekle</button>
             <button class="btn btn-ok" id="addPaymentBtn" type="button">+ Ödeme / Tahsilat Ekle</button>
@@ -643,14 +718,14 @@
         <div class="card">
           <div class="row" style="margin-bottom:8px;">
             <b>İleriye Dönük Alacak Notları</b>
-            <button class="btn btn-sm" id="addReceivableNoteBtn" type="button">+ Alacak Notu Ekle</button>
+            <button class="btn btn-sm btn-ok" id="addReceivableNoteBtn" type="button">+ Alacak Notu Ekle</button>
           </div>
           ${acc.receivablesNotes.map(n => `
             <div class="list-item">
-              <div class="row"><b>${n.party}</b><span class="badge-ok badge">${money(n.amount)}</span></div>
+              <div class="row"><b>${n.party}</b><span class="badge badge-ok">${money(n.amount)}</span></div>
               <div class="muted">Tarih: ${n.dueDate} · ${n.note}</div>
               <div class="row" style="margin-top:6px;">
-                <span class="badge-warn badge">${n.status}</span>
+                <span class="badge badge-warn">${n.status}</span>
                 <button class="btn btn-sm btn-ok" data-collect-note="${n.id}" type="button">Tahsil Edildi</button>
               </div>
             </div>
@@ -695,11 +770,11 @@
             <div class="row">
               <div>
                 <b>${u.name}</b> <span class="muted">(@${u.username})</span>
-                <div class="muted">Rol: <span class="badge">${u.role}</span> · Durum: ${u.status}</div>
+                <div class="muted">Rol: <span class="badge">${u.role}</span> · Durum: <span class="badge badge-ok">${u.status}</span></div>
               </div>
               <div style="text-align:right;">
                 <div class="muted">Son Giriş</div>
-                <div style="font-size:12px;font-weight:700;color:#86efac;">${u.lastLogin || "Henüz girmedi"}</div>
+                <div style="font-size:12px;font-weight:700;color:#6ee7b7;">${u.lastLogin || "Henüz girmedi"}</div>
               </div>
             </div>
           </div>
@@ -719,7 +794,7 @@
     }
     function viewCommissions() {
       return `<div class="card"><b>Satış ve Komisyon</b>${state.reservations.map(r => `
-        <div class="list-item"><div class="row"><b>${r.guest} (${r.seller})</b><span class="badge-ok badge">Kom: ${money(r.total * 0.08)}</span></div><div class="muted">Satış: ${money(r.total)} · ${r.agency}</div></div>
+        <div class="list-item"><div class="row"><b>${r.guest} (${r.seller})</b><span class="badge badge-ok">Kom: ${money(r.total * 0.08)}</span></div><div class="muted">Satış: ${money(r.total)} · ${r.agency}</div></div>
       `).join("")}</div>`;
     }
     function viewSchedule() {
@@ -734,7 +809,7 @@
         <form id="pkgForm">
           <div style="margin-bottom:8px;"><label>Paket Adı</label><input name="name" required placeholder="Örn: Şarm 3 Gece Dalış Paket" /></div>
           <div class="grid-2" style="margin-bottom:8px;">
-            <div><label>Acenta</label><select name="agencyName">${state.agencies.map(a=>`<option>${a.name}</option>`).join("")}</select></div>
+            <div><label>Acenta</label><select name="agencyName"><option>Direkt Satış</option>${state.agencies.map(a=>`<option>${a.name}</option>`).join("")}</select></div>
             <div><label>Gün Sayısı</label><input type="number" name="days" id="pkgDays" min="1" max="14" value="3" required /></div>
           </div>
           <div style="margin-bottom:8px;"><label>Kişi Başı Ücret ($)</label><input type="number" name="pricePerPerson" value="450" required /></div>
@@ -783,7 +858,7 @@
         <h3>Yeni Rezervasyon</h3>
         <form id="resForm">
           <div style="margin-bottom:8px;">
-            <label>Hazır Paket Program Seç (İsteğe bağlı)</label>
+            <label>Hazır Paket Program Seç</label>
             <select id="resPkgSelect">
               <option value="">-- Manuel / Paket Yok --</option>
               ${state.packages.map(p => `<option value="${p.id}">${p.name} (${money(p.pricePerPerson)}/kişi)</option>`).join("")}
@@ -795,14 +870,15 @@
           </div>
           <div class="grid-2" style="margin-bottom:8px;">
             <div><label>Acenta</label><select name="agency" id="resAgencyInp"><option>Direkt Satış</option>${state.agencies.map(a=>`<option>${a.name}</option>`).join("")}</select></div>
-            <div><label>Otel & Oda</label><input name="hotel" value="Park Regency" required /></div>
+            <div><label>Şehir</label><select name="city"><option>Şarm El Şeyh</option><option>Kahire</option><option>Hurgada</option></select></div>
           </div>
           <div class="grid-3" style="margin-bottom:8px;">
+            <div><label>Otel</label><input name="hotel" value="Park Regency" required /></div>
             <div><label>Oda No</label><input name="room" value="301" required /></div>
             <div><label>Kişi</label><input type="number" name="pax" id="resPaxInp" value="2" min="1" required /></div>
-            <div><label>Tarih</label><input type="date" name="date" value="${state.filters.opDate}" required /></div>
           </div>
-          <div class="grid-2" style="margin-bottom:8px;">
+          <div class="grid-3" style="margin-bottom:8px;">
+            <div><label>Tarih</label><input type="date" name="date" value="${state.filters.opDate}" required /></div>
             <div><label>Toplam ($)</label><input type="number" name="total" id="resTotalInp" value="1200" required /></div>
             <div><label>Ön Ödeme ($)</label><input type="number" name="paid" value="400" required /></div>
           </div>
@@ -817,20 +893,20 @@
         const pkg = state.packages.find(p => p.id === pkgSel.value);
         if (!pkg) return;
         const pax = Number(document.getElementById("resPaxInp").value || 1);
-        document.getElementById("resTotalInp").value = pkg.pricePerPerson * pax;
+        document.getElementById("resTotalInp").value = Math.round(pkg.pricePerPerson * pax);
         document.getElementById("resAgencyInp").value = pkg.agencyName;
       };
       document.getElementById("resForm").onsubmit = (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         const pkg = state.packages.find(p => p.id === pkgSel.value);
-        const resId = "GZT-" + Math.floor(1050 + Math.random() * 8900);
         const rec = {
-          id: resId,
+          id: "GZT-" + Math.floor(1050 + Math.random() * 8900),
           guest: fd.get("guest"),
           phone: fd.get("phone"),
           agency: fd.get("agency"),
           seller: state.sessionUser,
+          city: fd.get("city"),
           hotel: fd.get("hotel"),
           room: fd.get("room"),
           pax: Number(fd.get("pax")),
@@ -845,15 +921,8 @@
           pkg.plan[1].forEach(type => {
             state.operations.unshift({
               id: "op-" + Date.now() + "-" + type,
-              date: rec.date,
-              type,
-              guest: rec.guest,
-              hotel: rec.hotel,
-              phone: rec.phone,
-              room: rec.room,
-              pax: rec.pax,
-              agency: rec.agency,
-              detail: pkg.name
+              date: rec.date, type, guest: rec.guest, hotel: rec.hotel,
+              phone: rec.phone, room: rec.room, pax: rec.pax, agency: rec.agency, detail: pkg.name
             });
           });
         }
@@ -869,8 +938,8 @@
       openModal(`
         <div class="row"><div><h3 style="margin:0;">${s.name}</h3><div class="muted">${s.category} · ${s.city}</div></div><button class="icon-btn" type="button" onclick="closeModal()">✕</button></div>
         <div class="grid-2" style="margin:10px 0;">
-          <div class="kpi"><div class="lbl">Giren Para</div><div class="val" style="color:#86efac;">${money(inc)}</div></div>
-          <div class="kpi"><div class="lbl">Çıkan Para</div><div class="val" style="color:#fca5a5;">${money(out)}</div></div>
+          <div class="kpi green"><div class="lbl">Giren Para</div><div class="val" style="color:#6ee7b7;">${money(inc)}</div></div>
+          <div class="kpi amber"><div class="lbl">Çıkan Para</div><div class="val" style="color:#fca5a5;">${money(out)}</div></div>
         </div>
         <form id="supLedgerForm" class="card" style="padding:10px;">
           <div class="grid-2" style="margin-bottom:6px;">
@@ -887,7 +956,7 @@
         ${s.ledger.length ? s.ledger.map(l => `
           <div class="list-item">
             <div class="row"><b>${l.desc}</b><span class="muted">${l.date}</span></div>
-            <div class="muted">Ref: ${l.ref || "-"} · Giren: <span style="color:#86efac;">${money(l.incoming)}</span> · Çıkan: <span style="color:#fca5a5;">${money(l.outgoing)}</span></div>
+            <div class="muted">Ref: ${l.ref || "-"} · Giren: <span style="color:#6ee7b7;">${money(l.incoming)}</span> · Çıkan: <span style="color:#fca5a5;">${money(l.outgoing)}</span></div>
           </div>
         `).join("") : `<div class="muted">Henüz geçmiş iş kaydı yok.</div>`}
       `);
@@ -895,12 +964,8 @@
         e.preventDefault();
         const fd = new FormData(e.target);
         s.ledger.unshift({
-          id: "l-" + Date.now(),
-          date: fd.get("date"),
-          ref: fd.get("ref"),
-          desc: fd.get("desc"),
-          incoming: Number(fd.get("incoming") || 0),
-          outgoing: Number(fd.get("outgoing") || 0)
+          id: "l-" + Date.now(), date: fd.get("date"), ref: fd.get("ref"), desc: fd.get("desc"),
+          incoming: Number(fd.get("incoming") || 0), outgoing: Number(fd.get("outgoing") || 0)
         });
         saveState(); openSupplierLedgerModal(s.id); renderApp(); toast("Cari hareket eklendi.");
       };
@@ -912,6 +977,39 @@
 
       if (byId("quickNewResBtn")) byId("quickNewResBtn").onclick = openNewReservationModal;
       if (byId("quickNewPkgBtn")) byId("quickNewPkgBtn").onclick = openPackageBuilderModal;
+
+      if (byId("resSearch")) byId("resSearch").oninput = e => { f.resQuery = e.target.value; renderApp(); };
+      if (byId("resAgencyFilter")) byId("resAgencyFilter").onchange = e => { f.resAgency = e.target.value; renderApp(); };
+      if (byId("resStatusFilter")) byId("resStatusFilter").onchange = e => { f.resStatus = e.target.value; renderApp(); };
+      if (byId("resDateFilter")) byId("resDateFilter").onchange = e => { f.resDate = e.target.value; renderApp(); };
+      if (byId("resCityQuick")) byId("resCityQuick").onchange = e => {
+        const city = e.target.value;
+        f.resQuery = city === "Tümü" ? "" : city;
+        renderApp();
+      };
+      if (byId("openNewResBtn")) byId("openNewResBtn").onclick = openNewReservationModal;
+      if (byId("exportResBtn")) byId("exportResBtn").onclick = () => {
+        exportCSV("rezervasyonlar.csv", [
+          ["No", "Misafir", "Telefon", "Acenta", "Otel", "Şehir", "Oda", "Kişi", "Paket", "Toplam", "Ödenen"],
+          ...state.reservations.map(x => [x.id, x.guest, x.phone, x.agency, x.hotel, x.city || "", x.room, x.pax, x.packageName || "", x.total, x.paid])
+        ]);
+      };
+      document.querySelectorAll("[data-res-detail]").forEach(el => {
+        el.onclick = () => {
+          const r = state.reservations.find(x => x.id === el.dataset.resDetail);
+          if (!r) return;
+          openModal(`
+            <div class="row"><h3 style="margin:0;">${r.guest}</h3><span class="${agencyBadgeClass(r.agency)}">${r.agency}</span></div>
+            <div class="muted" style="margin:6px 0 12px;">${r.id} · ${r.hotel} (${r.city || "Şarm El Şeyh"}) · Oda ${r.room} · ${r.pax} kişi</div>
+            <div class="grid-2" style="margin-bottom:12px;">
+              <div class="kpi"><div class="lbl">Toplam</div><div class="val">${money(r.total)}</div></div>
+              <div class="kpi green"><div class="lbl">Ödenen / Kalan</div><div class="val" style="font-size:15px;">${money(r.paid)} / ${money(Math.max(0, r.total - r.paid))}</div></div>
+            </div>
+            <div class="muted">Paket: <b>${r.packageName || "Standart"}</b> · Telefon: <b>${r.phone}</b></div>
+            <button class="btn w-full" style="margin-top:14px;" type="button" onclick="closeModal()">Kapat</button>
+          `);
+        };
+      });
 
       if (byId("agSearch")) byId("agSearch").oninput = e => { f.agencyQuery = e.target.value; renderApp(); };
       document.querySelectorAll("[data-ag-type]").forEach(b => b.onclick = () => { f.agencyType = b.dataset.agType; renderApp(); });
@@ -941,11 +1039,6 @@
         const ag = state.agencies.find(x => x.id === b.dataset.agLog);
         openModal(`<h3>${ag.name} Hareketleri</h3>${ag.cashLog.length ? ag.cashLog.map(l => `<div class="list-item"><b>${l.dir}: ${money(l.amount)}</b><div class="muted">${l.date} · ${l.note}</div></div>`).join("") : `<div class="muted">Hareket yok.</div>`}`);
       });
-
-      if (byId("resSearch")) byId("resSearch").oninput = e => { f.resQuery = e.target.value; renderApp(); };
-      if (byId("resAgencyFilter")) byId("resAgencyFilter").onchange = e => { f.resAgency = e.target.value; renderApp(); };
-      if (byId("resStatusFilter")) byId("resStatusFilter").onchange = e => { f.resStatus = e.target.value; renderApp(); };
-      if (byId("openNewResBtn")) byId("openNewResBtn").onclick = openNewReservationModal;
 
       if (byId("opDateInput")) byId("opDateInput").onchange = e => { f.opDate = e.target.value; renderApp(); };
       if (byId("opQueryInput")) byId("opQueryInput").oninput = e => { f.opQuery = e.target.value; renderApp(); };
